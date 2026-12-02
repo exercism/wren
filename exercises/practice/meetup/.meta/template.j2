@@ -1,0 +1,14 @@
+{% import "macros.j2" as m with context %}
+{% set months = ["January", "February", "March", "April", "May", "June", "July",
+                 "August", "September", "October", "November", "December"] %}
+{{ m.begin() }}
+{% for case in cases %}
+{% set input = case.input %}
+{% set year, month, day = case.expected.split("-") | map("int") %}
+{% call m.test(case) %}
+    var expected = {{ (months[month - 1] ~ " " ~ day ~ ", " ~ year) | wren }}
+    var received = Meetup.date({{ ("the " ~ input.week ~ " " ~ input.dayofweek ~ " of " ~ months[input.month - 1] ~ " " ~ input.year) | wren }})
+    Expect.value(received).toEqual(expected)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

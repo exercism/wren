@@ -1,0 +1,16 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for group in cases | map(attribute="property") | unique %}
+  do.describe({{ group | wren }}) {
+{% for case in cases | selectattr("property", "eq", group) %}
+    skip.test({{ case.description | wren }}) {
+      var message = {{ case.input.msg | wren }}
+      var {{ group }}d = {{ case.expected | wren }}
+      Expect.value(RailFenceCipher.{{ group }}(message, {{ case.input.rails }})).toEqual({{ group }}d)
+    }
+
+{% endfor %}
+  }
+
+{% endfor %}
+{{ m.end() }}

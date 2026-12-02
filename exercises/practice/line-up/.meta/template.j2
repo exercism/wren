@@ -1,0 +1,9 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    Expect.value(LineUp.format({{ case.input.name | wren }}, {{ case.input.number }})).toEqual(
+      {{ case.expected | wren }})
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

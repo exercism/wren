@@ -3,10 +3,8 @@ import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Proverb") { |do, skip|
   do.test("zero pieces") {
-    var strings = [
-    ]
-    var expected = [
-    ]
+    var strings = []
+    var expected = []
     Expect.value(Proverb.recite(strings)).toEqual(expected)
   }
 

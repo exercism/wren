@@ -1,0 +1,10 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var strings = {{ case.input.strings | wren_rows }}
+    var expected = {{ case.expected | wren_rows }}
+    Expect.value(Proverb.recite(strings)).toEqual(expected)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

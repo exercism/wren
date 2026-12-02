@@ -1,0 +1,19 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Stopwatch", title="Split Second Stopwatch") }}
+{% for case in cases %}
+{% call m.test(case) %}
+{% for command in case.input.commands %}
+{% set call = "stopwatch." ~ command.command ~ "(" ~ (command.by | wren if "by" in command else "") ~ ")" %}
+{% if command.command == "new" %}
+    var stopwatch = Stopwatch.new()
+{% elif command.expected is not defined %}
+    {{ call }}
+{% elif command.expected is mapping %}
+{{ m.aborts(case, call, error=command.expected.error) }}
+{% else %}
+    Expect.value({{ call }}).toEqual({{ command.expected | wren }})
+{% endif %}
+{% endfor %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

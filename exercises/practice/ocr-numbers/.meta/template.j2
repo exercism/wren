@@ -1,0 +1,13 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var rows = {{ case.input.rows | wren_rows }}
+{% if case is error %}
+{{ m.aborts(case, "OcrNumbers.convert(rows)") }}
+{% else %}
+    Expect.value(OcrNumbers.convert(rows)).toEqual({{ case.expected | wren }})
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

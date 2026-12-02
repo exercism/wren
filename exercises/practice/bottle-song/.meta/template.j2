@@ -1,0 +1,9 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(title="BottleSong.recite()") }}
+{% for case in cases %}
+{% call m.test(case, name=case.full_description) %}
+    var expected = {{ case.expected | wren_rows }}
+    Expect.value(BottleSong.recite({{ case.input.startBottles }}, {{ case.input.takeDown }})).toEqual(expected)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

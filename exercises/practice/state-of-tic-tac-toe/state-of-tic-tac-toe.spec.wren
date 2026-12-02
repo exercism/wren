@@ -6,7 +6,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "XOO",
       "X  ",
-      "X  "
+      "X  ",
     ])).toEqual("win")
   }
 
@@ -14,7 +14,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "OXO",
       " X ",
-      " X "
+      " X ",
     ])).toEqual("win")
   }
 
@@ -22,7 +22,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "OOX",
       "  X",
-      "  X"
+      "  X",
     ])).toEqual("win")
   }
 
@@ -30,7 +30,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "OXX",
       "OX ",
-      "O  "
+      "O  ",
     ])).toEqual("win")
   }
 
@@ -38,7 +38,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "XOX",
       " OX",
-      " O "
+      " O ",
     ])).toEqual("win")
   }
 
@@ -46,7 +46,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "XXO",
       " XO",
-      "  O"
+      "  O",
     ])).toEqual("win")
   }
 
@@ -54,7 +54,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "XXX",
       "XOO",
-      "O  "
+      "O  ",
     ])).toEqual("win")
   }
 
@@ -62,7 +62,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "O  ",
       "XXX",
-      " O "
+      " O ",
     ])).toEqual("win")
   }
 
@@ -70,7 +70,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       " OO",
       "O X",
-      "XXX"
+      "XXX",
     ])).toEqual("win")
   }
 
@@ -78,7 +78,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "OOO",
       "XXO",
-      "XX "
+      "XX ",
     ])).toEqual("win")
   }
 
@@ -86,7 +86,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "XX ",
       "OOO",
-      "X  "
+      "X  ",
     ])).toEqual("win")
   }
 
@@ -94,7 +94,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "XOX",
       " XX",
-      "OOO"
+      "OOO",
     ])).toEqual("win")
   }
 
@@ -102,7 +102,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "XOO",
       " X ",
-      "  X"
+      "  X",
     ])).toEqual("win")
   }
 
@@ -110,7 +110,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "O X",
       "OX ",
-      "X  "
+      "X  ",
     ])).toEqual("win")
   }
 
@@ -118,7 +118,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "OXX",
       "OOX",
-      "X O"
+      "X O",
     ])).toEqual("win")
   }
 
@@ -126,7 +126,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "  O",
       " OX",
-      "OXX"
+      "OXX",
     ])).toEqual("win")
   }
 
@@ -134,7 +134,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "XXX",
       "XOO",
-      "XOO"
+      "XOO",
     ])).toEqual("win")
   }
 
@@ -142,7 +142,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "XOX",
       "OXO",
-      "XOX"
+      "XOX",
     ])).toEqual("win")
   }
 
@@ -150,7 +150,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "XOX",
       "XXO",
-      "OXO"
+      "OXO",
     ])).toEqual("draw")
   }
 
@@ -158,7 +158,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "XXO",
       "OXX",
-      "XOO"
+      "XOO",
     ])).toEqual("draw")
   }
 
@@ -166,7 +166,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "   ",
       "X  ",
-      "   "
+      "   ",
     ])).toEqual("ongoing")
   }
 
@@ -174,7 +174,7 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "O  ",
       " X ",
-      "   "
+      "   ",
     ])).toEqual("ongoing")
   }
 
@@ -182,67 +182,67 @@ Testie.test("StateOfTicTacToe") { |do, skip|
     Expect.value(StateOfTicTacToe.gamestate([
       "X  ",
       " XO",
-      "OX "
+      "OX ",
     ])).toEqual("ongoing")
   }
 
   skip.test("Invalid boards -> Invalid board: X went twice") {
     Expect.that {
       StateOfTicTacToe.gamestate([
-      "XX ",
-      "   ",
-      "   "
-    ])
+        "XX ",
+        "   ",
+        "   ",
+      ])
     }.abortsWith("Wrong turn order: X went twice")
   }
 
   skip.test("Invalid boards -> Invalid board: O started") {
     Expect.that {
       StateOfTicTacToe.gamestate([
-      "OOX",
-      "   ",
-      "   "
-    ])
+        "OOX",
+        "   ",
+        "   ",
+      ])
     }.abortsWith("Wrong turn order: O started")
   }
 
   skip.test("Invalid boards -> Invalid board: X won and O kept playing") {
     Expect.that {
       StateOfTicTacToe.gamestate([
-      "XXX",
-      "OOO",
-      "   "
-    ])
+        "XXX",
+        "OOO",
+        "   ",
+      ])
     }.abortsWith("Impossible board: game should have ended after the game was won")
   }
 
   skip.test("Invalid boards -> Invalid board: players kept playing after a win") {
     Expect.that {
       StateOfTicTacToe.gamestate([
-      "XXX",
-      "OOO",
-      "XOX"
-    ])
+        "XXX",
+        "OOO",
+        "XOX",
+      ])
     }.abortsWith("Impossible board: game should have ended after the game was won")
   }
 
   skip.test("Invalid boards -> Invalid board: O kept playing after X wins") {
     Expect.that {
       StateOfTicTacToe.gamestate([
-      "OO ",
-      "XXX",
-      " O "
-    ])
+        "OO ",
+        "XXX",
+        " O ",
+      ])
     }.abortsWith("Impossible board: game should have ended after the game was won")
   }
 
   skip.test("Invalid boards -> Invalid board: X kept playing after O wins") {
     Expect.that {
       StateOfTicTacToe.gamestate([
-      "XX ",
-      "OOO",
-      " XX"
-    ])
+        "XX ",
+        "OOO",
+        " XX",
+      ])
     }.abortsWith("Impossible board: game should have ended after the game was won")
   }
 }

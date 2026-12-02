@@ -1,0 +1,10 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(title="CryptoSquare.ciphertext()") }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var phrase = {{ case.input.plaintext | wren }}
+    var expect = {{ case.expected | wren }}
+    Expect.value(CryptoSquare.ciphertext(phrase)).toEqual(expect)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

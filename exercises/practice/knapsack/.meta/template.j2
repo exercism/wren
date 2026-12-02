@@ -1,0 +1,9 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var items = {{ case.input["items"] | wren_rows }}
+    Expect.value(Knapsack.maximumValue({{ case.input.maximumWeight | wren }}, items)).toEqual({{ case.expected | wren }})
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

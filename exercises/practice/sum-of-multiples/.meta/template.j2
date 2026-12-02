@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{{ m.expect(case, "SumOfMultiples.sum(" ~ case.input.factors | wren ~ ", " ~ case.input.limit | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

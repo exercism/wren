@@ -1,0 +1,25 @@
+{% import "macros.j2" as m with context %}
+{#- A canonical tree {"v", "l", "r"} as the nested Wren map the tests expect, with {} as null. -#}
+{% macro tree(t, indent) -%}
+{% if not t %}null{% else %}{% set pad = " " * (indent + 2) -%}
+{
+{{ pad }}"data": {{ t.v | wren }},
+{{ pad }}"left": {{ tree(t.l, indent + 2) }},
+{{ pad }}"right": {{ tree(t.r, indent + 2) }}
+{{ " " * indent }}}
+{%- endif %}
+{%- endmacro %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var preorder = {{ case.input.preorder | wren }}
+    var inorder = {{ case.input.inorder | wren }}
+{% if case is error %}
+{{ m.aborts(case, "Satellite.treeFromTraversals(preorder, inorder)") }}
+{% else %}
+    var tree = Satellite.treeFromTraversals(preorder, inorder)
+    Expect.value(tree.data).toEqual({{ tree(case.expected, 4) }})
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

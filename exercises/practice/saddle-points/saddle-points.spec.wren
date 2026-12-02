@@ -1,5 +1,5 @@
-import "wren-testie/testie" for Testie, Expect
 import "./saddle-points" for Matrix
+import "wren-testie/testie" for Testie, Expect
 
 Testie.test("SaddlePoints") { |do, skip|
   do.test("Can identify single saddle point") {

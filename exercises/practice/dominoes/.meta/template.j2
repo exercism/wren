@@ -1,0 +1,9 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var dominoes = {{ case.input.dominoes | wren }}
+    Expect.value(Dominoes.canChain(dominoes)).toBe({{ case.expected | wren }})
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

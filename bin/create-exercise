@@ -110,43 +110,17 @@ class %{PascalSlug} {
 __STUB_WREN__
 
 ############################################################
-sed -e "s/%{slug}/${slug}/g" \
-    -e "s/%{PascalSlug}/${pascal}/g" <<'__SPEC_WREN__' > "${exDir}/${slug}.spec.wren"
-import "./%{slug}" for %{PascalSlug}
-import "wren-testie/testie" for Testie, Expect
+# bin/generate-tests writes the spec from the canonical data and this template
+: > "${exDir}/${slug}.spec.wren"
 
-Testie.test("%{PascalSlug}") { |do, skip|
-  do.test("first test") {
-    // "someFunction" can be a static method on %{PascalSlug}
-    // or create an instance and use an instance method.
-    var actual = someFunction(inputData)
-    var expected = "some value"
-    Expect.value(actual).toEqual(expected)
-  }
-
-  skip.test("subsequent tests are skipped") {
-    var actual = someFunction(otherInputData)
-    var expected = "some other value"
-    Expect.value(actual).toEqual(expected)
-  }
-}
-__SPEC_WREN__
-
-# throw the canonical data into the spec
-specDir=${XDG_CACHE_DIR:-${HOME}/.cache}/exercism/configlet/problem-specifications
-canonData="${specDir}/exercises/${slug}/canonical-data.json"
-if [[ -f "${canonData}" ]]; then
-    {
-        echo
-        echo "// canonical data"
-        cat "${canonData}" 
-    } >> "${exDir}/${slug}.spec.wren"
-else
-    {
-        echo
-        echo "// no canonical data for ${slug}"
-    } >> "${exDir}/${slug}.spec.wren"
-fi
+sed -e "s/%{PascalSlug}/${pascal}/g" <<'__TEMPLATE_J2__' > "${exDir}/.meta/template.j2"
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{{ m.expect(case, "%{PascalSlug}.TODO(" ~ case.input.TODO | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}
+__TEMPLATE_J2__
 
 ############################################################
 sed -e "s/%{slug}/${slug}/g" \

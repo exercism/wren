@@ -1,0 +1,15 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% set actual = "SaveTheCow.guess(" ~ case.input.word | wren ~ ", guesses)" %}
+{% call m.test(case) %}
+    var guesses = {{ case.input.guesses | wren }}
+{% if case is error %}
+{{ m.aborts(case, actual) }}
+{% else %}
+    var expected = {{ case.expected | wren }}
+    Expect.value({{ actual }}).toEqual(expected)
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}
