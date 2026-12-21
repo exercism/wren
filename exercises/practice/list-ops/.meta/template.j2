@@ -1,0 +1,97 @@
+{% import "macros.j2" as m with context %}
+{# ListOps.new() for an empty list, as the tests have always written it. #}
+{% macro new(list) %}ListOps.new({{ list | wren if list }}){% endmacro %}
+{#
+  A canonical function such as "(acc, el) -> el / acc" as a Wren block,
+  {|acc, el| el / acc}. reduceRight passes the element first, so it gives
+  its own `params`.
+#}
+{% macro block(function, params=none) %}
+{% set canonical_params, body = function.split(" -> ") %}
+{|{{ params or canonical_params[1:-1] }}| {{ body | replace("modulo", "%") }}}
+{%- endmacro %}
+{{ m.begin() }}
+  /* Wren-specific tests. These are "primitive" operations.
+   * You can use List methods for these.
+   */
+
+  skip.test("can be instantiated with a list of elements, and can be converted to a list") {
+    var list = ListOps.new([1, 2, 3, 4])
+    Expect.value(list.toList).toEqual([1, 2, 3, 4])
+  }
+
+  skip.test("can be instantiated with no elements") {
+    var list = ListOps.new()
+    Expect.value(list.toList).toEqual([])
+  }
+
+  skip.test("can add an item") {
+    var list = ListOps.new([1, 2])
+    list.add(3)
+    Expect.value(list.toList).toEqual([1, 2, 3])
+  }
+
+  skip.test("can iterate") {
+    var list = ListOps.new([1, 2, 3, 4])
+    var result = []
+    for (element in list) {
+      result.add(element * 10)
+    }
+    Expect.value(result).toEqual([10, 20, 30, 40])
+  }
+
+  skip.test("does not mutate given values") {
+    var elements = [1, 2, 3]
+    var list = ListOps.new(elements)
+    elements.add(4)
+    Expect.value(list.toList).toEqual([1, 2, 3])
+  }
+
+  skip.test("does not mutate returned values") {
+    var list = ListOps.new([4, 5, 6])
+    var elements = list.toList
+    elements.add(7)
+    Expect.value(list.toList).toEqual([4, 5, 6])
+  }
+
+  /* From here down, stay away from List/Sequence methods */
+
+{% for case in cases %}
+{% set input = case.input %}
+{% set expected = case.expected | wren %}
+{% call m.test(case, name=case.full_description) %}
+{% if case.property == "append" %}
+    var list1 = {{ new(input.list1) }}
+    var list2 = {{ new(input.list2) }}
+    list1.addAll(list2)
+    Expect.value(list1.toList).toEqual({{ expected }})
+{% elif case.property == "plus" %}
+    var list1 = {{ new(input.list1) }}
+    var list2 = {{ new(input.list2) }}
+    var result = list1 + list2
+    Expect.value(result.toList).toEqual({{ expected }})
+    Expect.value(list1.toList).toEqual({{ input.list1 | wren }})
+    Expect.value(list2.toList).toEqual({{ input.list2 | wren }})
+{% elif case.property == "concat" %}
+    var result = ListOps.concat({{ input.lists | wren }})
+    Expect.value(result.toList).toEqual({{ expected }})
+{% elif case.property == "filter" %}
+    var result = {{ new(input.list) }}.where {{ block(input.function) }}
+    Expect.value(result.toList).toEqual({{ expected }})
+{% elif case.property == "length" %}
+    Expect.value({{ new(input.list) }}.count).toEqual({{ expected }})
+{% elif case.property == "map" %}
+    var result = {{ new(input.list) }}.map {{ block(input.function) }}
+    Expect.value(result.toList).toEqual({{ expected }})
+{% elif case.property == "foldl" %}
+    var result = {{ new(input.list) }}.reduce({{ input.initial }}) {{ block(input.function) }}
+    Expect.value(result).toEqual({{ expected }})
+{% elif case.property == "foldr" %}
+    var result = {{ new(input.list) }}.reduceRight({{ input.initial }}) {{ block(input.function, params="el, acc") }}
+    Expect.value(result).toEqual({{ expected }})
+{% elif case.property == "reverse" %}
+    Expect.value({{ new(input.list) }}.reverse().toList).toEqual({{ expected }})
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

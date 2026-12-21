@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Series", title="LargestSeriesProduct") }}
+{% for case in cases %}
+{{ m.expect(case, "Series.new(" ~ case.input.digits | wren ~ ", " ~ case.input.span | wren ~ ").largestProduct") }}
+{% endfor %}
+{{ m.end() }}

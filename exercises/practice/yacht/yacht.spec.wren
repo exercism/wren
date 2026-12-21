@@ -3,205 +3,118 @@ import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Yacht") { |do, skip|
   do.test("Yacht") {
-    var dice = [5, 5, 5, 5, 5]
-    var category = "yacht"
-    var expected = 50
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([5, 5, 5, 5, 5], "yacht")).toEqual(50)
   }
 
   skip.test("Not Yacht") {
-    var dice = [1, 3, 3, 2, 5]
-    var category = "yacht"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([1, 3, 3, 2, 5], "yacht")).toEqual(0)
   }
 
   skip.test("Ones") {
-    var dice = [1, 1, 1, 3, 5]
-    var category = "ones"
-    var expected = 3
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([1, 1, 1, 3, 5], "ones")).toEqual(3)
   }
 
   skip.test("Ones, out of order") {
-    var dice = [3, 1, 1, 5, 1]
-    var category = "ones"
-    var expected = 3
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([3, 1, 1, 5, 1], "ones")).toEqual(3)
   }
 
   skip.test("No ones") {
-    var dice = [4, 3, 6, 5, 5]
-    var category = "ones"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([4, 3, 6, 5, 5], "ones")).toEqual(0)
   }
 
   skip.test("Twos") {
-    var dice = [2, 3, 4, 5, 6]
-    var category = "twos"
-    var expected = 2
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([2, 3, 4, 5, 6], "twos")).toEqual(2)
   }
 
   skip.test("Fours") {
-    var dice = [1, 4, 1, 4, 1]
-    var category = "fours"
-    var expected = 8
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([1, 4, 1, 4, 1], "fours")).toEqual(8)
   }
 
   skip.test("Yacht counted as threes") {
-    var dice = [3, 3, 3, 3, 3]
-    var category = "threes"
-    var expected = 15
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([3, 3, 3, 3, 3], "threes")).toEqual(15)
   }
 
   skip.test("Yacht of 3s counted as fives") {
-    var dice = [3, 3, 3, 3, 3]
-    var category = "fives"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([3, 3, 3, 3, 3], "fives")).toEqual(0)
   }
 
   skip.test("Fives") {
-    var dice = [1, 5, 3, 5, 3]
-    var category = "fives"
-    var expected = 10
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([1, 5, 3, 5, 3], "fives")).toEqual(10)
   }
 
   skip.test("Sixes") {
-    var dice = [2, 3, 4, 5, 6]
-    var category = "sixes"
-    var expected = 6
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([2, 3, 4, 5, 6], "sixes")).toEqual(6)
   }
 
   skip.test("Full house two small, three big") {
-    var dice = [2, 2, 4, 4, 4]
-    var category = "full house"
-    var expected = 16
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([2, 2, 4, 4, 4], "full house")).toEqual(16)
   }
 
   skip.test("Full house three small, two big") {
-    var dice = [5, 3, 3, 5, 3]
-    var category = "full house"
-    var expected = 19
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([5, 3, 3, 5, 3], "full house")).toEqual(19)
   }
 
   skip.test("Two pair is not a full house") {
-    var dice = [2, 2, 4, 4, 5]
-    var category = "full house"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([2, 2, 4, 4, 5], "full house")).toEqual(0)
   }
 
   skip.test("Four of a kind is not a full house") {
-    var dice = [1, 4, 4, 4, 4]
-    var category = "full house"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([1, 4, 4, 4, 4], "full house")).toEqual(0)
   }
 
   skip.test("Yacht is not a full house") {
-    var dice = [2, 2, 2, 2, 2]
-    var category = "full house"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([2, 2, 2, 2, 2], "full house")).toEqual(0)
   }
 
   skip.test("Four of a Kind") {
-    var dice = [6, 6, 4, 6, 6]
-    var category = "four of a kind"
-    var expected = 24
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([6, 6, 4, 6, 6], "four of a kind")).toEqual(24)
   }
 
   skip.test("Yacht can be scored as Four of a Kind") {
-    var dice = [3, 3, 3, 3, 3]
-    var category = "four of a kind"
-    var expected = 12
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([3, 3, 3, 3, 3], "four of a kind")).toEqual(12)
   }
 
   skip.test("Full house is not Four of a Kind") {
-    var dice = [3, 3, 3, 5, 5]
-    var category = "four of a kind"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([3, 3, 3, 5, 5], "four of a kind")).toEqual(0)
   }
 
   skip.test("Little Straight") {
-    var dice = [3, 5, 4, 1, 2]
-    var category = "little straight"
-    var expected = 30
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([3, 5, 4, 1, 2], "little straight")).toEqual(30)
   }
 
   skip.test("Little Straight as Big Straight") {
-    var dice = [1, 2, 3, 4, 5]
-    var category = "big straight"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([1, 2, 3, 4, 5], "big straight")).toEqual(0)
   }
 
   skip.test("Four in order but not a little straight") {
-    var dice = [1, 1, 2, 3, 4]
-    var category = "little straight"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([1, 1, 2, 3, 4], "little straight")).toEqual(0)
   }
 
   skip.test("No pairs but not a little straight") {
-    var dice = [1, 2, 3, 4, 6]
-    var category = "little straight"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([1, 2, 3, 4, 6], "little straight")).toEqual(0)
   }
 
   skip.test("Minimum is 1, maximum is 5, but not a little straight") {
-    var dice = [1, 1, 3, 4, 5]
-    var category = "little straight"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([1, 1, 3, 4, 5], "little straight")).toEqual(0)
   }
 
   skip.test("Big Straight") {
-    var dice = [4, 6, 2, 5, 3]
-    var category = "big straight"
-    var expected = 30
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([4, 6, 2, 5, 3], "big straight")).toEqual(30)
   }
 
   skip.test("Big Straight as little straight") {
-    var dice = [6, 5, 4, 3, 2]
-    var category = "little straight"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([6, 5, 4, 3, 2], "little straight")).toEqual(0)
   }
 
   skip.test("No pairs but not a big straight") {
-    var dice = [6, 5, 4, 3, 1]
-    var category = "big straight"
-    var expected = 0
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([6, 5, 4, 3, 1], "big straight")).toEqual(0)
   }
 
   skip.test("Choice") {
-    var dice = [3, 3, 5, 6, 6]
-    var category = "choice"
-    var expected = 23
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([3, 3, 5, 6, 6], "choice")).toEqual(23)
   }
 
   skip.test("Yacht as choice") {
-    var dice = [2, 2, 2, 2, 2]
-    var category = "choice"
-    var expected = 10
-    Expect.value(Yacht.score(dice, category)).toEqual(expected)
+    Expect.value(Yacht.score([2, 2, 2, 2, 2], "choice")).toEqual(10)
   }
 }

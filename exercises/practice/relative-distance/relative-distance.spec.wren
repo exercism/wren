@@ -2,10 +2,10 @@ import "./relative-distance" for RelativeDistance
 import "wren-testie/testie" for Testie, Expect
 
 Testie.test("RelativeDistance") { |do, skip|
-  skip.test("Direct parent-child relation") {
+  do.test("Direct parent-child relation") {
     var familyTree = {
       "Vera": ["Tomoko"],
-      "Tomoko": ["Aditi"]
+      "Tomoko": ["Aditi"],
     }
     var relativeDistance = RelativeDistance.new(familyTree)
     Expect.value(relativeDistance.degreeOfSeparation("Vera", "Tomoko")).toEqual(1)
@@ -13,7 +13,7 @@ Testie.test("RelativeDistance") { |do, skip|
 
   skip.test("Sibling relationship") {
     var familyTree = {
-      "Dalia": ["Olga", "Yassin"]
+      "Dalia": ["Olga", "Yassin"],
     }
     var relativeDistance = RelativeDistance.new(familyTree)
     Expect.value(relativeDistance.degreeOfSeparation("Olga", "Yassin")).toEqual(1)
@@ -22,7 +22,7 @@ Testie.test("RelativeDistance") { |do, skip|
   skip.test("Two degrees of separation, grandchild") {
     var familyTree = {
       "Khadija": ["Mateo"],
-      "Mateo": ["Rami"]
+      "Mateo": ["Rami"],
     }
     var relativeDistance = RelativeDistance.new(familyTree)
     Expect.value(relativeDistance.degreeOfSeparation("Khadija", "Rami")).toEqual(2)
@@ -31,7 +31,7 @@ Testie.test("RelativeDistance") { |do, skip|
   skip.test("Unrelated individuals") {
     var familyTree = {
       "Priya": ["Rami"],
-      "Kaito": ["Elif"]
+      "Kaito": ["Elif"],
     }
     var relativeDistance = RelativeDistance.new(familyTree)
     Expect.value(relativeDistance.degreeOfSeparation("Priya", "Kaito")).toEqual(null)
@@ -80,28 +80,17 @@ Testie.test("RelativeDistance") { |do, skip|
       "Mateo": ["Zara"],
       "Nia": ["Antonio"],
       "Oscar": ["Bianca"],
-      "Celine": ["Priya"],
       "Priya": ["Cai"],
-      "Diego": ["Qi"],
       "Qi": ["Dimitri"],
-      "Elif": ["Rami"],
       "Rami": ["Ewa"],
-      "Farah": ["Sven"],
       "Sven": ["Fabio"],
-      "Giorgio": ["Tomoko"],
       "Tomoko": ["Gabriela"],
-      "Hana": ["Umar"],
       "Umar": ["Helena"],
-      "Ian": ["Vera"],
       "Vera": ["Igor"],
-      "Jing": ["Wyatt"],
       "Wyatt": ["Jun"],
-      "Kaito": ["Xia"],
       "Xia": ["Kim"],
-      "Leila": ["Yassin"],
       "Yassin": ["Lucia"],
-      "Mateo": ["Zara"],
-      "Zara": ["Mohammed"]
+      "Zara": ["Mohammed"],
     }
     var relativeDistance = RelativeDistance.new(familyTree)
     Expect.value(relativeDistance.degreeOfSeparation("Dimitri", "Fabio")).toEqual(9)
@@ -160,13 +149,13 @@ Testie.test("RelativeDistance") { |do, skip|
       "Wyatt": ["Jun"],
       "Xia": ["Kim"],
       "Yassin": ["Lucia"],
-      "Zara": ["Mohammed"]
+      "Zara": ["Mohammed"],
     }
     var relativeDistance = RelativeDistance.new(familyTree)
     Expect.value(relativeDistance.degreeOfSeparation("Lucia", "Jun")).toEqual(14)
   }
 
-  skip.test("Complex graph, several times removed") {
+  skip.test("Complex graph, some shortcuts, cross-down and cross-up, cousins several times removed, with unrelated family tree") {
     var familyTree = {
       "Aiko": ["Bao", "Carlos"],
       "Bao": ["Dalia"],
@@ -218,7 +207,7 @@ Testie.test("RelativeDistance") { |do, skip|
       "Wyatt": ["Jun"],
       "Xia": ["Kim"],
       "Yassin": ["Lucia"],
-      "Zara": ["Mohammed"]
+      "Zara": ["Mohammed"],
     }
     var relativeDistance = RelativeDistance.new(familyTree)
     Expect.value(relativeDistance.degreeOfSeparation("Wyatt", "Xia")).toEqual(12)

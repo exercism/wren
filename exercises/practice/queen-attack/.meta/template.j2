@@ -1,0 +1,35 @@
+{% import "macros.j2" as m with context %}
+{#
+  QueenAttack.new takes a map of the queens to place, e.g. {"white": [2, 2]};
+  a queen left out starts on her usual square. The canonical "create" cases
+  place one queen, which is the white one here.
+#}
+{% macro new(input) -%}
+{% set placed = {} %}
+{% for colour, key in [("white", "queen"), ("white", "white_queen"), ("black", "black_queen")] if key in input %}
+{% set _ = placed.update({colour: [input[key].position.row, input[key].position.column]}) %}
+{% endfor %}
+QueenAttack.new({{ placed | wren if placed }})
+{%- endmacro %}
+{{ m.begin(title="Queens") }}
+{% for case in cases %}
+{% if case is error %}
+{# The solution has one message for the four canonical off-board errors. #}
+{% call m.test(case) %}
+{{ m.aborts(case, new(case.input), error=case.error if case.additional else "Queen must be placed on the board") }}
+{% endcall %}
+{% elif case.property == "create" %}
+{% call m.test(case) %}
+    var queens = {{ new(case.input) }}
+    Expect.value(queens.white).toEqual({{ [case.input.queen.position.row, case.input.queen.position.column] | wren }})
+{% endcall %}
+{% elif case.property == "canAttack" %}
+{{ m.expect(case, new(case.input) ~ ".canAttack") }}
+{% elif case.property == "board" %}
+{% call m.test(case) %}
+    var board = {{ case.expected | wren_rows }}.join("\n")
+    Expect.value({{ new(case.input) }}.toString).toEqual(board)
+{% endcall %}
+{% endif %}
+{% endfor %}
+{{ m.end() }}

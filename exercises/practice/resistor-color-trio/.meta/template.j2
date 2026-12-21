@@ -1,0 +1,11 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(title="Resistor Color Trio") }}
+{% for case in cases %}
+{% set actual = "ResistorColorTrio.new(" ~ case.input.colors | wren ~ ").label" %}
+{% if case is error %}
+{{ m.expect(case, actual) }}
+{% else %}
+{{ m.expect(case, actual, ("Resistor value: " ~ case.expected.value ~ " " ~ case.expected.unit) | wren) }}
+{% endif %}
+{% endfor %}
+{{ m.end() }}

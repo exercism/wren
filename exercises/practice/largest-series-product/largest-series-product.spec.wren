@@ -2,59 +2,40 @@ import "./largest-series-product" for Series
 import "wren-testie/testie" for Testie, Expect
 
 Testie.test("LargestSeriesProduct") { |do, skip|
-
   do.test("finds the largest product if span equals length") {
-    var actual = Series.new("29", 2).largestProduct
-    var expected = 18
-    Expect.value(actual).toEqual(expected)
+    Expect.value(Series.new("29", 2).largestProduct).toEqual(18)
   }
 
   skip.test("can find the largest product of 2 with numbers in order") {
-    var actual = Series.new("0123456789", 2).largestProduct
-    var expected = 72
-    Expect.value(actual).toEqual(expected)
+    Expect.value(Series.new("0123456789", 2).largestProduct).toEqual(72)
   }
 
   skip.test("can find the largest product of 2") {
-    var actual = Series.new("576802143", 2).largestProduct
-    var expected = 48
-    Expect.value(actual).toEqual(expected)
+    Expect.value(Series.new("576802143", 2).largestProduct).toEqual(48)
   }
 
   skip.test("can find the largest product of 3 with numbers in order") {
-    var actual = Series.new("0123456789", 3).largestProduct
-    var expected = 504
-    Expect.value(actual).toEqual(expected)
+    Expect.value(Series.new("0123456789", 3).largestProduct).toEqual(504)
   }
 
   skip.test("can find the largest product of 3") {
-    var actual = Series.new("1027839564", 3).largestProduct
-    var expected = 270
-    Expect.value(actual).toEqual(expected)
+    Expect.value(Series.new("1027839564", 3).largestProduct).toEqual(270)
   }
 
   skip.test("can find the largest product of 5 with numbers in order") {
-    var actual = Series.new("0123456789", 5).largestProduct
-    var expected = 15120
-    Expect.value(actual).toEqual(expected)
+    Expect.value(Series.new("0123456789", 5).largestProduct).toEqual(15120)
   }
 
   skip.test("can get the largest product of a big number") {
-    var actual = Series.new("73167176531330624919225119674426574742355349194934", 6).largestProduct
-    var expected = 23520
-    Expect.value(actual).toEqual(expected)
+    Expect.value(Series.new("73167176531330624919225119674426574742355349194934", 6).largestProduct).toEqual(23520)
   }
 
   skip.test("reports zero if the only digits are zero") {
-    var actual = Series.new("0000", 2).largestProduct
-    var expected = 0
-    Expect.value(actual).toEqual(expected)
+    Expect.value(Series.new("0000", 2).largestProduct).toEqual(0)
   }
 
   skip.test("reports zero if all spans include zero") {
-    var actual = Series.new("99099", 3).largestProduct
-    var expected = 0
-    Expect.value(actual).toEqual(expected)
+    Expect.value(Series.new("99099", 3).largestProduct).toEqual(0)
   }
 
   skip.test("rejects span longer than string length") {
@@ -64,15 +45,11 @@ Testie.test("LargestSeriesProduct") { |do, skip|
   }
 
   skip.test("reports 1 for empty string and empty product (0 span)") {
-    var actual = Series.new("", 0).largestProduct
-    var expected = 1
-    Expect.value(actual).toEqual(expected)
+    Expect.value(Series.new("", 0).largestProduct).toEqual(1)
   }
 
   skip.test("reports 1 for nonempty string and empty product (0 span)") {
-    var actual = Series.new("123", 0).largestProduct
-    var expected = 1
-    Expect.value(actual).toEqual(expected)
+    Expect.value(Series.new("123", 0).largestProduct).toEqual(1)
   }
 
   skip.test("rejects empty string and nonzero span") {

@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Hello", title="Hello World") }}
+{% for case in cases %}
+{{ m.expect(case, "Hello.world()") }}
+{% endfor %}
+{{ m.end() }}

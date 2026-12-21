@@ -1,0 +1,12 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{# A single verse is recited with one argument, a range of verses with two. #}
+{% set verses = [case.input.startVerse, case.input.endVerse] | unique | join(", ") %}
+{% call m.test(case) %}
+    var actual = FoodChain.recite({{ verses }})
+    var expected = {{ case.expected | wren_rows }}
+    Expect.value(actual).toEqual(expected)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

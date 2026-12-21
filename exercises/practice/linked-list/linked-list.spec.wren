@@ -1,15 +1,14 @@
-import "wren-testie/testie" for Testie, Expect
 import "./linked-list" for LinkedList
+import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Linked List") { |do, skip|
-
-  do.test("pop gets last element from the list") {
+  do.test("pop gets element from the list") {
     var list = LinkedList.new()
     list.push(7)
     Expect.value(list.pop()).toEqual(7)
   }
 
-  skip.test("push/pop add and remove at the end of the list respectively") {
+  skip.test("push/pop respectively add/remove at the end of the list") {
     var list = LinkedList.new()
     list.push(11)
     list.push(13)
@@ -17,21 +16,21 @@ Testie.test("Linked List") { |do, skip|
     Expect.value(list.pop()).toEqual(11)
   }
 
-  skip.test("shift gets only element in the list") {
+  skip.test("shift gets an element from the list") {
     var list = LinkedList.new()
     list.push(17)
     Expect.value(list.shift()).toEqual(17)
   }
 
-  skip.test("shift gets elements from the beginning of the list") {
+  skip.test("shift gets first element from the list") {
     var list = LinkedList.new()
     list.push(23)
     list.push(5)
     Expect.value(list.shift()).toEqual(23)
     Expect.value(list.shift()).toEqual(5)
   }
-  
-  skip.test("unshift adds element to beginning of the list") {
+
+  skip.test("unshift adds element at start of the list") {
     var list = LinkedList.new()
     list.unshift(23)
     list.unshift(5)
@@ -44,10 +43,8 @@ Testie.test("Linked List") { |do, skip|
     list.push(1)
     list.push(2)
     Expect.value(list.pop()).toEqual(2)
-
     list.push(3)
     Expect.value(list.shift()).toEqual(1)
-
     list.unshift(4)
     list.push(5)
     Expect.value(list.shift()).toEqual(4)
@@ -59,7 +56,6 @@ Testie.test("Linked List") { |do, skip|
     var list = LinkedList.new()
     Expect.value(list.count).toEqual(0)
   }
-
 
   skip.test("count a list with items") {
     var list = LinkedList.new()
@@ -80,7 +76,7 @@ Testie.test("Linked List") { |do, skip|
     Expect.value(list.count).toEqual(0)
   }
 
-  skip.test("shift gets only element in the list") {
+  skip.test("popping to empty doesn't break the list") {
     var list = LinkedList.new()
     list.push(41)
     list.push(59)
@@ -102,7 +98,7 @@ Testie.test("Linked List") { |do, skip|
     Expect.value(list.shift()).toEqual(47)
   }
 
-  skip.test("push/pop add and remove at the end of the list respectively") {
+  skip.test("deletes the only element") {
     var list = LinkedList.new()
     list.push(61)
     list.delete(61)
@@ -114,9 +110,7 @@ Testie.test("Linked List") { |do, skip|
     list.push(71)
     list.push(83)
     list.push(79)
-
     list.delete(83)
-
     Expect.value(list.count).toEqual(2)
     Expect.value(list.pop()).toEqual(79)
     Expect.value(list.shift()).toEqual(71)
@@ -127,9 +121,7 @@ Testie.test("Linked List") { |do, skip|
     list.push(71)
     list.push(83)
     list.push(79)
-
     list.delete(83)
-
     Expect.value(list.count).toEqual(2)
     Expect.value(list.pop()).toEqual(79)
     Expect.value(list.pop()).toEqual(71)
@@ -140,9 +132,7 @@ Testie.test("Linked List") { |do, skip|
     list.push(71)
     list.push(83)
     list.push(79)
-
     list.delete(83)
-
     Expect.value(list.count).toEqual(2)
     Expect.value(list.shift()).toEqual(71)
     Expect.value(list.shift()).toEqual(79)
@@ -152,9 +142,7 @@ Testie.test("Linked List") { |do, skip|
     var list = LinkedList.new()
     list.push(97)
     list.push(101)
-
     list.delete(97)
-
     Expect.value(list.count).toEqual(1)
     Expect.value(list.pop()).toEqual(101)
   }
@@ -163,9 +151,7 @@ Testie.test("Linked List") { |do, skip|
     var list = LinkedList.new()
     list.push(97)
     list.push(101)
-
     list.delete(101)
-
     Expect.value(list.count).toEqual(1)
     Expect.value(list.pop()).toEqual(97)
   }
@@ -174,7 +160,6 @@ Testie.test("Linked List") { |do, skip|
     var list = LinkedList.new()
     list.push(89)
     list.delete(103)
-
     Expect.value(list.count).toEqual(1)
   }
 
@@ -184,11 +169,8 @@ Testie.test("Linked List") { |do, skip|
     list.push(9)
     list.push(9)
     list.push(107)
-
     list.delete(9)
-
     Expect.value(list.count).toEqual(3)
-
     Expect.value(list.pop()).toEqual(107)
     Expect.value(list.pop()).toEqual(9)
     Expect.value(list.pop()).toEqual(73)
@@ -210,4 +192,3 @@ Testie.test("Linked List") { |do, skip|
   }
   */
 }
-

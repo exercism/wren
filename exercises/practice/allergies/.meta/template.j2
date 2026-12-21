@@ -1,0 +1,16 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case, name=case.full_description) %}
+    var allergies = Allergies.new({{ case.input.score | wren }})
+{% if case.property == "list" %}
+    Expect.value(allergies.list()).toIncludeSameItemsAs({{ case.expected | wren }})
+{% else %}
+{# The track-specific case checks several things; the canonical ones a single item. #}
+{% for item in case.input.things | default([case.input.item]) %}
+    Expect.value(allergies.allergicTo({{ item | wren }})).toEqual({{ case.expected | wren }})
+{% endfor %}
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

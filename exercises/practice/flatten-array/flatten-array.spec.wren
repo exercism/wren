@@ -3,57 +3,106 @@ import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Flatten Array") { |do, skip|
   do.test("empty") {
-    Expect.value(Flatten.flatten([]
-    )).toEqual([])
+    var nested = []
+    Expect.value(Flatten.flatten(nested)).toEqual([])
   }
 
   skip.test("no nesting") {
-    Expect.value(Flatten.flatten([0, 1, 2]
-    )).toEqual([0, 1, 2])
+    var nested = [0, 1, 2]
+    Expect.value(Flatten.flatten(nested)).toEqual([0, 1, 2])
   }
 
   skip.test("flattens a nested array") {
-    Expect.value(Flatten.flatten([[[]]]
-    )).toEqual([])
+    var nested = [[[]]]
+    Expect.value(Flatten.flatten(nested)).toEqual([])
   }
 
   skip.test("flattens array with just integers present") {
-    Expect.value(Flatten.flatten([1, [2, 3, 4, 5, 6, 7], 8]
-    )).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
+    var nested = [
+      1,
+      [2, 3, 4, 5, 6, 7],
+      8,
+    ]
+    Expect.value(Flatten.flatten(nested)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
   }
 
   skip.test("5 level nesting") {
-    Expect.value(Flatten.flatten([0, 2, [[2, 3], 8, 100, 4, [[[50]]]], -2]
-    )).toEqual([0, 2, 2, 3, 8, 100, 4, 50, -2])
+    var nested = [
+      0,
+      2,
+      [
+        [2, 3],
+        8,
+        100,
+        4,
+        [[[50]]],
+      ],
+      -2,
+    ]
+    Expect.value(Flatten.flatten(nested)).toEqual([0, 2, 2, 3, 8, 100, 4, 50, -2])
   }
 
-  skip.test("6 level nesting") {
-    Expect.value(Flatten.flatten([1, [2, [[3]], [4, [[5]]], 6, 7], 8]
-    )).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
+  skip.test("5 level nesting with multiple nested arrays") {
+    var nested = [
+      1,
+      [
+        2,
+        [[3]],
+        [
+          4,
+          [[5]],
+        ],
+        6,
+        7,
+      ],
+      8,
+    ]
+    Expect.value(Flatten.flatten(nested)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
   }
 
   skip.test("null values are omitted from the final result") {
-    Expect.value(Flatten.flatten([1, 2, null]
-    )).toEqual([1, 2])
+    var nested = [1, 2, null]
+    Expect.value(Flatten.flatten(nested)).toEqual([1, 2])
   }
 
   skip.test("consecutive null values at the front of the array are omitted from the final result") {
-    Expect.value(Flatten.flatten([null, null, 3]
-    )).toEqual([3])
+    var nested = [null, null, 3]
+    Expect.value(Flatten.flatten(nested)).toEqual([3])
   }
 
   skip.test("consecutive null values in the middle of the array are omitted from the final result") {
-    Expect.value(Flatten.flatten([1, null, null, 4]
-    )).toEqual([1, 4])
+    var nested = [1, null, null, 4]
+    Expect.value(Flatten.flatten(nested)).toEqual([1, 4])
   }
 
-  skip.test("6 level nested array with null values") {
-    Expect.value(Flatten.flatten([0, 2, [[2, 3], 8, [[100]], null, [[null]]], -2]
-    )).toEqual([0, 2, 2, 3, 8, 100, -2])
+  skip.test("4 level nested array with null values") {
+    var nested = [
+      0,
+      2,
+      [
+        [2, 3],
+        8,
+        [[100]],
+        null,
+        [[null]],
+      ],
+      -2,
+    ]
+    Expect.value(Flatten.flatten(nested)).toEqual([0, 2, 2, 3, 8, 100, -2])
   }
 
   skip.test("all values in nested array are null") {
-    Expect.value(Flatten.flatten([null, [[[null]]], null, null, [[null, null], null], null]
-    )).toEqual([])
+    var nested = [
+      null,
+      [[[null]]],
+      null,
+      null,
+      [
+        [null, null],
+        null,
+      ],
+      null,
+    ]
+    Expect.value(Flatten.flatten(nested)).toEqual([])
   }
 }

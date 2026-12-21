@@ -34,13 +34,13 @@ Testie.test("Hamming") { |do, skip|
     }.abortsWith("strands must be of equal length")
   }
 
-  skip.test("disallow left empty strand") {
+  skip.test("disallow empty first strand") {
     Expect.that {
       Hamming.compute("", "G")
     }.abortsWith("strands must be of equal length")
   }
 
-  skip.test("disallow right empty strand") {
+  skip.test("disallow empty second strand") {
     Expect.that {
       Hamming.compute("G", "")
     }.abortsWith("strands must be of equal length")

@@ -1,0 +1,14 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% set actual = "Wordy.answer(" ~ case.input.question | wren ~ ")" %}
+{% call m.test(case) %}
+{% if case is error %}
+{# The track's error messages start with a capital: "Syntax error". #}
+{{ m.aborts(case, actual, error=case.error | capitalize) }}
+{% else %}
+    Expect.value({{ actual }}).toEqual({{ case.expected | wren }})
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

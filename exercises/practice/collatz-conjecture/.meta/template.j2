@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Collatz") }}
+{% for case in cases %}
+{{ m.expect(case, "Collatz.steps(" ~ case.input.number | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

@@ -1,0 +1,7 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{# Without a name, twoFer is called with no arguments. #}
+{{ m.expect(case, "TwoFer.twoFer(" ~ (case.input.name | wren if case.input.name else "") ~ ")") }}
+{% endfor %}
+{{ m.end() }}

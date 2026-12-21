@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Brackets") }}
+{% for case in cases %}
+{{ m.expect(case, "Brackets.isPaired(" ~ case.input.value | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

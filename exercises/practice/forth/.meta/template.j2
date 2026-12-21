@@ -1,0 +1,39 @@
+{% import "macros.j2" as m with context %}
+{# The error messages of this track, by canonical error message. #}
+{% set errors = {
+  "empty stack": "Stack empty",
+  "only one value on the stack": "Stack empty",
+  "divide by zero": "Division by zero",
+  "illegal operation": "Invalid definition",
+  "undefined operation": "Unknown command",
+} %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case, name=case.full_description) %}
+{% if case.property == "evaluateBoth" %}
+    var first = Forth.new()
+    var second = Forth.new()
+{% for line in case.input.instructionsFirst %}
+    first.evaluate({{ line | wren }})
+{% endfor %}
+{% for line in case.input.instructionsSecond %}
+    second.evaluate({{ line | wren }})
+{% endfor %}
+    Expect.value(first.stack).toEqual({{ case.expected[0] | wren }})
+    Expect.value(second.stack).toEqual({{ case.expected[1] | wren }})
+{% else %}
+    var forth = Forth.new()
+{% for line in case.input.instructions[:-1] %}
+    forth.evaluate({{ line | wren }})
+{% endfor %}
+{% set last = "forth.evaluate(" ~ case.input.instructions[-1] | wren ~ ")" %}
+{% if case is error %}
+{{ m.aborts(case, last, error=errors[case.error]) }}
+{% else %}
+    {{ last }}
+    Expect.value(forth.stack).toEqual({{ case.expected | wren }})
+{% endif %}
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

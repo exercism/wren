@@ -2,15 +2,15 @@ import "./isbn-verifier" for ISBN
 import "wren-testie/testie" for Testie, Expect
 
 Testie.test("ISBN Verifier") { |do, skip|
-  do.test("valid isbn") {
+  do.test("valid ISBN") {
     Expect.value(ISBN.new("3-598-21508-8").isValid).toEqual(true)
   }
 
-  skip.test("invalid isbn check digit") {
+  skip.test("invalid ISBN check digit") {
     Expect.value(ISBN.new("3-598-21508-9").isValid).toEqual(false)
   }
 
-  skip.test("valid isbn with a check digit of 10") {
+  skip.test("valid ISBN with a check digit of 10") {
     Expect.value(ISBN.new("3-598-21507-X").isValid).toEqual(true)
   }
 
@@ -18,11 +18,11 @@ Testie.test("ISBN Verifier") { |do, skip|
     Expect.value(ISBN.new("3-598-21507-A").isValid).toEqual(false)
   }
 
-  skip.test("invalid check digit in isbn is not treated as zero") {
+  skip.test("invalid check digit in ISBN is not treated as zero") {
     Expect.value(ISBN.new("4-598-21507-B").isValid).toEqual(false)
   }
 
-  skip.test("invalid character in isbn is not treated as zero") {
+  skip.test("invalid character in ISBN is not treated as zero") {
     Expect.value(ISBN.new("3-598-P1581-X").isValid).toEqual(false)
   }
 
@@ -38,27 +38,27 @@ Testie.test("ISBN Verifier") { |do, skip|
     Expect.value(ISBN.new("3-598-2X507-5").isValid).toEqual(false)
   }
 
-  skip.test("valid isbn without separating dashes") {
+  skip.test("valid ISBN without separating dashes") {
     Expect.value(ISBN.new("3598215088").isValid).toEqual(true)
   }
 
-  skip.test("isbn without separating dashes and X as check digit") {
+  skip.test("ISBN without separating dashes and X as check digit") {
     Expect.value(ISBN.new("359821507X").isValid).toEqual(true)
   }
 
-  skip.test("isbn without check digit and dashes") {
+  skip.test("ISBN without check digit and dashes") {
     Expect.value(ISBN.new("359821507").isValid).toEqual(false)
   }
 
-  skip.test("too long isbn and no dashes") {
+  skip.test("too long ISBN and no dashes") {
     Expect.value(ISBN.new("3598215078X").isValid).toEqual(false)
   }
 
-  skip.test("too short isbn") {
+  skip.test("too short ISBN") {
     Expect.value(ISBN.new("00").isValid).toEqual(false)
   }
 
-  skip.test("isbn without check digit") {
+  skip.test("ISBN without check digit") {
     Expect.value(ISBN.new("3-598-21507").isValid).toEqual(false)
   }
 
@@ -66,7 +66,7 @@ Testie.test("ISBN Verifier") { |do, skip|
     Expect.value(ISBN.new("3-598-21515-X").isValid).toEqual(false)
   }
 
-  skip.test("empty isbn") {
+  skip.test("empty ISBN") {
     Expect.value(ISBN.new("").isValid).toEqual(false)
   }
 
@@ -82,7 +82,7 @@ Testie.test("ISBN Verifier") { |do, skip|
     Expect.value(ISBN.new("3598P215088").isValid).toEqual(false)
   }
 
-  skip.test("input is too long but contains a valid isbn") {
+  skip.test("input is too long but contains a valid ISBN") {
     Expect.value(ISBN.new("98245726788").isValid).toEqual(false)
   }
 }

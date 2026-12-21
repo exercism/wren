@@ -1,5 +1,5 @@
-import "wren-testie/testie" for Testie, Expect
 import "./change" for Change
+import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Change") { |do, skip|
   do.test("change for 1 cent") {
@@ -42,14 +42,14 @@ Testie.test("Change") { |do, skip|
     Expect.value(result).toEqual([4, 4, 4, 5, 5, 5])
   }
 
-  skip.test("no coins make 0 change") {
-    var result = Change.findMinimumCoins(0, [1, 5, 10, 21, 25])
-    Expect.value(result).toEqual([])
-  }
-
   skip.test("a greedy approach is not optimal") {
     var result = Change.findMinimumCoins(20, [1, 10, 11])
     Expect.value(result).toEqual([10, 10])
+  }
+
+  skip.test("no coins make 0 change") {
+    var result = Change.findMinimumCoins(0, [1, 5, 10, 21, 25])
+    Expect.value(result).toEqual([])
   }
 
   skip.test("error testing for change smaller than the smallest of coins") {

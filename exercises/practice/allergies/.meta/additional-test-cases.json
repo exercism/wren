@@ -1,0 +1,11 @@
+[
+  {
+    "description": "not allergic to random things",
+    "property": "allergicTo",
+    "input": {
+      "score": 255,
+      "things": ["pankcakes", "mushrooms", "water", "milk", "candy"]
+    },
+    "expected": false
+  }
+]

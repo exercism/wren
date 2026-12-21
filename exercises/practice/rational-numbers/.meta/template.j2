@@ -1,0 +1,24 @@
+{% import "macros.j2" as m with context %}
+{# A canonical rational [numerator, denominator]. #}
+{% macro rational(r) %}Rational.new({{ r[0] }}, {{ r[1] }}){% endmacro %}
+{% set operators = {"add": "+", "sub": "-", "mul": "*", "div": "/"} %}
+{{ m.begin(imports="Rational") }}
+{% for case in cases %}
+{% set input = case.input %}
+{% if case.property in operators %}
+{{ m.expect(case, rational(input.r1) ~ " " ~ operators[case.property] ~ " " ~ rational(input.r2), rational(case.expected)) }}
+{% elif case.property == "abs" %}
+{{ m.expect(case, rational(input.r) ~ ".abs", rational(case.expected)) }}
+{% elif case.property == "exprational" %}
+{{ m.expect(case, rational(input.r) ~ ".pow(" ~ input.n ~ ")", rational(case.expected)) }}
+{% elif case.property == "expreal" %}
+{# A real number, so compared approximately. #}
+{% call m.test(case) %}
+    var result = {{ rational(input.r) }}.expreal({{ input.x }})
+    Expect.value((result - {{ case.expected | wren }}).abs < 1e-6).toBe(true)
+{% endcall %}
+{% elif case.property == "reduce" %}
+{{ m.expect(case, rational(input.r), rational(case.expected)) }}
+{% endif %}
+{% endfor %}
+{{ m.end() }}

@@ -1,0 +1,154 @@
+[
+  {
+    "description": "two queens cannot occupy the same space",
+    "property": "create",
+    "input": {
+      "white_queen": {
+        "position": {
+          "row": 2,
+          "column": 4
+        }
+      },
+      "black_queen": {
+        "position": {
+          "row": 2,
+          "column": 4
+        }
+      }
+    },
+    "expected": {
+      "error": "Queens cannot share the same space"
+    }
+  },
+  {
+    "description": "can attack on a north-east/south-west diagonal",
+    "property": "canAttack",
+    "input": {
+      "white_queen": {
+        "position": {
+          "row": 7,
+          "column": 0
+        }
+      },
+      "black_queen": {
+        "position": {
+          "row": 0,
+          "column": 7
+        }
+      }
+    },
+    "expected": true
+  },
+  {
+    "description": "can attack on another ne/sw diagonal",
+    "property": "canAttack",
+    "input": {
+      "white_queen": {
+        "position": {
+          "row": 2,
+          "column": 6
+        }
+      },
+      "black_queen": {
+        "position": {
+          "row": 5,
+          "column": 3
+        }
+      }
+    },
+    "expected": true
+  },
+  {
+    "description": "board",
+    "property": "board",
+    "input": {
+      "white_queen": {
+        "position": {
+          "row": 3,
+          "column": 2
+        }
+      },
+      "black_queen": {
+        "position": {
+          "row": 6,
+          "column": 5
+        }
+      }
+    },
+    "expected": [
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ W _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ B _ _",
+      "_ _ _ _ _ _ _ _"
+    ]
+  },
+  {
+    "description": "board with queens at their starting positions",
+    "property": "board",
+    "input": {},
+    "expected": [
+      "_ _ _ B _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ W _ _ _ _"
+    ]
+  },
+  {
+    "description": "board with the black queen at her starting position",
+    "property": "board",
+    "input": {
+      "white_queen": {
+        "position": {
+          "row": 1,
+          "column": 6
+        }
+      }
+    },
+    "expected": [
+      "_ _ _ B _ _ _ _",
+      "_ _ _ _ _ _ W _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _"
+    ]
+  },
+  {
+    "description": "board with queens at the edges",
+    "property": "board",
+    "input": {
+      "white_queen": {
+        "position": {
+          "row": 0,
+          "column": 0
+        }
+      },
+      "black_queen": {
+        "position": {
+          "row": 7,
+          "column": 7
+        }
+      }
+    },
+    "expected": [
+      "W _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ _",
+      "_ _ _ _ _ _ _ B"
+    ]
+  }
+]

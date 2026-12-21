@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="ISBN", title="ISBN Verifier") }}
+{% for case in cases %}
+{{ m.expect(case, "ISBN.new(" ~ case.input.isbn | wren ~ ").isValid") }}
+{% endfor %}
+{{ m.end() }}

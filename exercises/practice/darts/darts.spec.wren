@@ -18,11 +18,11 @@ Testie.test("Darts") { |do, skip|
     Expect.value(Darts.score(0, -1)).toEqual(10)
   }
 
-  skip.test("Exactly on centre") {
+  skip.test("Exactly on center") {
     Expect.value(Darts.score(0, 0)).toEqual(10)
   }
 
-  skip.test("Near the centre") {
+  skip.test("Near the center") {
     Expect.value(Darts.score(-0.1, -0.1)).toEqual(10)
   }
 

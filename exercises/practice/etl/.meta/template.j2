@@ -1,0 +1,14 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(title="ETL") }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var legacy = {
+{% for score, letters in case.input.legacy.items() %}
+      {{ score }}: {{ letters | wren }},
+{% endfor %}
+    }
+    var expected = {{ case.expected | wren }}
+    Expect.value(Etl.transform(legacy)).toEqual(expected)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

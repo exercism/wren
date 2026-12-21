@@ -1,0 +1,11 @@
+[
+  {
+    "description": "Altering the input list does not alter the scores",
+    "property": "scoresAfterAddingToInput",
+    "input": {
+      "scores": [30, 50, 20, 70],
+      "add": 100
+    },
+    "expected": [30, 50, 20, 70]
+  }
+]

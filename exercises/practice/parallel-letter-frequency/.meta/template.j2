@@ -1,0 +1,11 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var input = {{ case.input.texts | wren_rows }}
+    var actual = ParallelLetterFrequency.new(input).calculateFrequencies()
+    var expected = {{ case.expected | wren }}
+    Expect.value(actual).toEqual(expected)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

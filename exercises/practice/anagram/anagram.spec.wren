@@ -3,16 +3,11 @@ import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Anagram") { |do, skip|
   do.test("no matches") {
-    Expect.value(
-      Anagram.find("diaper", ["hello", "world", "zombies", "pants"])
-    ).toEqual([])
+    Expect.value(Anagram.find("diaper", ["hello", "world", "zombies", "pants"])).toEqual([])
   }
 
   skip.test("detects two anagrams") {
-    Expect.value(Anagram.find("solemn", ["lemons", "cherry", "melons"])).toEqual([
-      "lemons",
-      "melons",
-    ])
+    Expect.value(Anagram.find("solemn", ["lemons", "cherry", "melons"])).toEqual(["lemons", "melons"])
   }
 
   skip.test("does not detect anagram subsets") {
@@ -20,22 +15,11 @@ Testie.test("Anagram") { |do, skip|
   }
 
   skip.test("detects anagram") {
-    Expect.value(
-      Anagram.find("listen", ["enlists", "google", "inlets", "banana"])
-    ).toEqual(["inlets"])
+    Expect.value(Anagram.find("listen", ["enlists", "google", "inlets", "banana"])).toEqual(["inlets"])
   }
 
   skip.test("detects three anagrams") {
-    Expect.value(
-      Anagram.find("allergy", [
-        "gallery",
-        "ballerina",
-        "regally",
-        "clergy",
-        "largely",
-        "leading",
-      ])
-    ).toEqual(["gallery", "regally", "largely"])
+    Expect.value(Anagram.find("allergy", ["gallery", "ballerina", "regally", "clergy", "largely", "leading"])).toEqual(["gallery", "regally", "largely"])
   }
 
   skip.test("detects multiple anagrams with different case") {
@@ -47,21 +31,15 @@ Testie.test("Anagram") { |do, skip|
   }
 
   skip.test("detects anagrams case-insensitively") {
-    Expect.value(
-      Anagram.find("Orchestra", ["cashregister", "Carthorse", "radishes"])
-    ).toEqual(["Carthorse"])
+    Expect.value(Anagram.find("Orchestra", ["cashregister", "Carthorse", "radishes"])).toEqual(["Carthorse"])
   }
 
   skip.test("detects anagrams using case-insensitive subject") {
-    Expect.value(
-      Anagram.find("Orchestra", ["cashregister", "carthorse", "radishes"])
-    ).toEqual(["carthorse"])
+    Expect.value(Anagram.find("Orchestra", ["cashregister", "carthorse", "radishes"])).toEqual(["carthorse"])
   }
 
   skip.test("detects anagrams using case-insensitive possible matches") {
-    Expect.value(
-      Anagram.find("orchestra", ["cashregister", "Carthorse", "radishes"])
-    ).toEqual(["Carthorse"])
+    Expect.value(Anagram.find("orchestra", ["cashregister", "Carthorse", "radishes"])).toEqual(["Carthorse"])
   }
 
   skip.test("does not detect an anagram if the original word is repeated") {
@@ -85,8 +63,6 @@ Testie.test("Anagram") { |do, skip|
   }
 
   skip.test("words other than themselves can be anagrams") {
-    Expect.value(Anagram.find("LISTEN", ["LISTEN", "Silent"])).toEqual([
-      "Silent",
-    ])
+    Expect.value(Anagram.find("LISTEN", ["LISTEN", "Silent"])).toEqual(["Silent"])
   }
 }

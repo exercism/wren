@@ -1,0 +1,11 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="RLE", title="Run-Length Encoding") }}
+{% for case in cases %}
+{% set string = case.input.string | wren %}
+{% if case.property == "consistency" %}
+{{ m.expect(case, "RLE.decode(RLE.encode(" ~ string ~ "))") }}
+{% else %}
+{{ m.expect(case, "RLE." ~ case.property ~ "(" ~ string ~ ")", name=case.property ~ " " ~ case.description) }}
+{% endif %}
+{% endfor %}
+{{ m.end() }}

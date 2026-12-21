@@ -3,39 +3,27 @@ import "wren-testie/testie" for Testie, Expect
 
 Testie.test("BinarySearch") { |do, skip|
   do.test("finds a value in a list with one element") {
-    var actual = BinarySearch.find([6], 6)
-    var expected = 0
-    Expect.value(actual).toEqual(expected)
+    Expect.value(BinarySearch.find([6], 6)).toEqual(0)
   }
 
   skip.test("finds a value in the middle of a list") {
-    var actual = BinarySearch.find([1, 3, 4, 6, 8, 9, 11], 6)
-    var expected = 3
-    Expect.value(actual).toEqual(expected)
+    Expect.value(BinarySearch.find([1, 3, 4, 6, 8, 9, 11], 6)).toEqual(3)
   }
 
   skip.test("finds a value at the beginning of a list") {
-    var actual = BinarySearch.find([1, 3, 4, 6, 8, 9, 11], 1)
-    var expected = 0
-    Expect.value(actual).toEqual(expected)
+    Expect.value(BinarySearch.find([1, 3, 4, 6, 8, 9, 11], 1)).toEqual(0)
   }
 
   skip.test("finds a value at the end of a list") {
-    var actual = BinarySearch.find([1, 3, 4, 6, 8, 9, 11], 11)
-    var expected = 6
-    Expect.value(actual).toEqual(expected)
+    Expect.value(BinarySearch.find([1, 3, 4, 6, 8, 9, 11], 11)).toEqual(6)
   }
 
   skip.test("finds a value in a list of odd length") {
-    var actual = BinarySearch.find([1, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 634], 144)
-    var expected = 9
-    Expect.value(actual).toEqual(expected)
+    Expect.value(BinarySearch.find([1, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 634], 144)).toEqual(9)
   }
 
   skip.test("finds a value in a list of even length") {
-    var actual = BinarySearch.find([1, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377], 21)
-    var expected = 5
-    Expect.value(actual).toEqual(expected)
+    Expect.value(BinarySearch.find([1, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377], 21)).toEqual(5)
   }
 
   skip.test("identifies that a value is not included in the list") {
@@ -68,4 +56,3 @@ Testie.test("BinarySearch") { |do, skip|
     }.abortsWith("value not in list")
   }
 }
-

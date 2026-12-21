@@ -1,0 +1,14 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var familyTree = {
+{% for parent, children in case.input.familyTree.items() %}
+      {{ parent | wren }}: {{ children | wren }},
+{% endfor %}
+    }
+    var relativeDistance = RelativeDistance.new(familyTree)
+    Expect.value(relativeDistance.degreeOfSeparation({{ case.input.personA | wren }}, {{ case.input.personB | wren }})).toEqual({{ case.expected | wren }})
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

@@ -1,0 +1,22 @@
+[
+  {
+    "description": "ability score less than 3 throws error",
+    "property": "modifier",
+    "input": {
+      "score": 2
+    },
+    "expected": {
+      "error": "Ability scores must be at least 3"
+    }
+  },
+  {
+    "description": "ability score greater than 18 throws error",
+    "property": "modifier",
+    "input": {
+      "score": 19
+    },
+    "expected": {
+      "error": "Ability scores can be at most 18"
+    }
+  }
+]

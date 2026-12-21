@@ -1,0 +1,15 @@
+{% import "macros.j2" as m with context %}
+{# This track says "list" where the canonical data says "array". #}
+{{ m.begin() }}
+{% for case in cases %}
+{% set actual = "BinarySearch.find(" ~ case.input.array | wren ~ ", " ~ case.input.value | wren ~ ")" %}
+{% set name = case.description | replace("an array", "a list") | replace("array", "list") %}
+{% call m.test(case, name) %}
+{% if case is error %}
+{{ m.aborts(case, actual, error=case.error | replace("array", "list")) }}
+{% else %}
+    Expect.value({{ actual }}).toEqual({{ case.expected | wren }})
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Year", title="Leap year") }}
+{% for case in cases %}
+{{ m.expect(case, "Year.isLeap(" ~ case.input.year | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

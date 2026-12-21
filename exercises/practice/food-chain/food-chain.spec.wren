@@ -6,7 +6,7 @@ Testie.test("FoodChain") { |do, skip|
     var actual = FoodChain.recite(1)
     var expected = [
       "I know an old lady who swallowed a fly.",
-      "I don't know why she swallowed the fly. Perhaps she'll die."
+      "I don't know why she swallowed the fly. Perhaps she'll die.",
     ]
     Expect.value(actual).toEqual(expected)
   }
@@ -17,7 +17,7 @@ Testie.test("FoodChain") { |do, skip|
       "I know an old lady who swallowed a spider.",
       "It wriggled and jiggled and tickled inside her.",
       "She swallowed the spider to catch the fly.",
-      "I don't know why she swallowed the fly. Perhaps she'll die."
+      "I don't know why she swallowed the fly. Perhaps she'll die.",
     ]
     Expect.value(actual).toEqual(expected)
   }
@@ -29,7 +29,7 @@ Testie.test("FoodChain") { |do, skip|
       "How absurd to swallow a bird!",
       "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
       "She swallowed the spider to catch the fly.",
-      "I don't know why she swallowed the fly. Perhaps she'll die."
+      "I don't know why she swallowed the fly. Perhaps she'll die.",
     ]
     Expect.value(actual).toEqual(expected)
   }
@@ -42,7 +42,7 @@ Testie.test("FoodChain") { |do, skip|
       "She swallowed the cat to catch the bird.",
       "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
       "She swallowed the spider to catch the fly.",
-      "I don't know why she swallowed the fly. Perhaps she'll die."
+      "I don't know why she swallowed the fly. Perhaps she'll die.",
     ]
     Expect.value(actual).toEqual(expected)
   }
@@ -56,7 +56,7 @@ Testie.test("FoodChain") { |do, skip|
       "She swallowed the cat to catch the bird.",
       "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
       "She swallowed the spider to catch the fly.",
-      "I don't know why she swallowed the fly. Perhaps she'll die."
+      "I don't know why she swallowed the fly. Perhaps she'll die.",
     ]
     Expect.value(actual).toEqual(expected)
   }
@@ -71,7 +71,7 @@ Testie.test("FoodChain") { |do, skip|
       "She swallowed the cat to catch the bird.",
       "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
       "She swallowed the spider to catch the fly.",
-      "I don't know why she swallowed the fly. Perhaps she'll die."
+      "I don't know why she swallowed the fly. Perhaps she'll die.",
     ]
     Expect.value(actual).toEqual(expected)
   }
@@ -87,7 +87,7 @@ Testie.test("FoodChain") { |do, skip|
       "She swallowed the cat to catch the bird.",
       "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
       "She swallowed the spider to catch the fly.",
-      "I don't know why she swallowed the fly. Perhaps she'll die."
+      "I don't know why she swallowed the fly. Perhaps she'll die.",
     ]
     Expect.value(actual).toEqual(expected)
   }
@@ -96,7 +96,7 @@ Testie.test("FoodChain") { |do, skip|
     var actual = FoodChain.recite(8)
     var expected = [
       "I know an old lady who swallowed a horse.",
-      "She's dead, of course!"
+      "She's dead, of course!",
     ]
     Expect.value(actual).toEqual(expected)
   }
@@ -116,7 +116,7 @@ Testie.test("FoodChain") { |do, skip|
       "How absurd to swallow a bird!",
       "She swallowed the bird to catch the spider that wriggled and jiggled and tickled inside her.",
       "She swallowed the spider to catch the fly.",
-      "I don't know why she swallowed the fly. Perhaps she'll die."
+      "I don't know why she swallowed the fly. Perhaps she'll die.",
     ]
     Expect.value(actual).toEqual(expected)
   }
@@ -173,7 +173,7 @@ Testie.test("FoodChain") { |do, skip|
       "I don't know why she swallowed the fly. Perhaps she'll die.",
       "",
       "I know an old lady who swallowed a horse.",
-      "She's dead, of course!"
+      "She's dead, of course!",
     ]
     Expect.value(actual).toEqual(expected)
   }

@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(title="Affine cipher") }}
+{% for case in cases %}
+{{ m.expect(case, "AffineCipher." ~ case.property ~ "(" ~ case.input.phrase | wren ~ ", " ~ case.input.key | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

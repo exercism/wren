@@ -1,0 +1,21 @@
+{% import "macros.j2" as m with context %}
+{% macro clock(time) %}Clock.new({{ time.hour }}, {{ time.minute }}){% endmacro %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+{% if case.property == "create" %}
+    var c = {{ clock(case.input) }}
+    Expect.value(c.toString).toEqual({{ case.expected | wren }})
+{% elif case.property == "equal" %}
+    var clock1 = {{ clock(case.input.clock1) }}
+    var clock2 = {{ clock(case.input.clock2) }}
+    Expect.value(clock1 == clock2).toBe({{ case.expected | wren }})
+{% else %}
+{# add or subtract #}
+    var c = {{ clock(case.input) }}
+    c.{{ case.property }}({{ case.input.value }})
+    Expect.value(c.toString).toEqual({{ case.expected | wren }})
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

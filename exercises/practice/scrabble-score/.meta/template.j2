@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Scrabble") }}
+{% for case in cases %}
+{{ m.expect(case, "Scrabble.score(" ~ case.input.word | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

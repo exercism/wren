@@ -1,0 +1,11 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var playerA = {{ case.input.playerA | wren }}
+    var playerB = {{ case.input.playerB | wren }}
+    var expected = {{ case.expected | wren }}
+    Expect.value(Camicia.simulateGame(playerA, playerB)).toEqual(expected)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}
