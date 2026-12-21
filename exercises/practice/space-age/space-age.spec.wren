@@ -1,5 +1,5 @@
-import "wren-testie/testie" for Testie, Expect
 import "./space-age" for Space
+import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Space Age") { |do, skip|
   do.test("age on Earth") {
@@ -35,6 +35,8 @@ Testie.test("Space Age") { |do, skip|
   }
 
   skip.test("invalid planet causes error") {
-    Expect.that { Space.age("Sun", 680804807) }.toAbortWith("not a planet")
+    Expect.that {
+      Space.age("sun", 680804807)
+    }.abortsWith("not a planet")
   }
 }

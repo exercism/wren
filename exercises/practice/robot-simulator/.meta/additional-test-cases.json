@@ -1,0 +1,42 @@
+[
+  {
+    "description": "facing north by default",
+    "property": "create",
+    "input": {},
+    "expected": { "direction": "north" }
+  },
+  {
+    "description": "facing east",
+    "property": "create",
+    "input": { "position": { "x": 0, "y": 0 }, "direction": "east" },
+    "expected": { "direction": "east" }
+  },
+  {
+    "description": "instruct many robots",
+    "property": "moveMany",
+    "input": {
+      "robots": [
+        { "position": { "x": 0, "y": 0 }, "direction": "north", "instructions": "LAAARALA" },
+        { "position": { "x": 2, "y": -7 }, "direction": "east", "instructions": "RRAAAAALA" },
+        { "position": { "x": 8, "y": 4 }, "direction": "south", "instructions": "LAAARRRALLLL" }
+      ]
+    },
+    "expected": [
+      { "position": { "x": -4, "y": 1 }, "direction": "west" },
+      { "position": { "x": -3, "y": -8 }, "direction": "south" },
+      { "position": { "x": 11, "y": 5 }, "direction": "north" }
+    ]
+  },
+  {
+    "description": "invalid robot bearing",
+    "property": "create",
+    "input": { "position": { "x": 0, "y": 0 }, "direction": "crood" },
+    "expected": { "error": "Invalid input" }
+  },
+  {
+    "description": "invalid instruction",
+    "property": "move",
+    "input": { "instructions": "LAX" },
+    "expected": { "error": "Invalid input" }
+  }
+]

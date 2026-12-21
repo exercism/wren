@@ -1,0 +1,15 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Tools", title="ProteinTranslation") }}
+{% for case in cases %}
+{# An empty strand is tested by calling translate with no argument. #}
+{% set call = "Tools.translate(" ~ (case.input.strand | wren if case.input.strand else "") ~ ")" %}
+{% call m.test(case) %}
+{% if case is error %}
+{{ m.aborts(case, call) }}
+{% else %}
+    var result = {{ call }}
+    Expect.value(result).toEqual({{ case.expected | wren }})
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

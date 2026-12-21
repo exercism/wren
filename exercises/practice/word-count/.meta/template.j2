@@ -1,0 +1,17 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Words") }}
+{% for case in cases %}
+{% call m.test(case) %}
+{% if case.expected | length > 3 %}
+    var expectedCounts = {
+{% for word, count in case.expected.items() %}
+      {{ word | wren }}: {{ count }},
+{% endfor %}
+    }
+{% else %}
+    var expectedCounts = {{ case.expected | wren }}
+{% endif %}
+    Expect.value(Words.count({{ case.input.sentence | wren }})).toEqual(expectedCounts)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

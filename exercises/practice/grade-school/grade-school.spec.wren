@@ -1,7 +1,7 @@
-import "wren-testie/testie" for Testie, Expect
 import "./grade-school" for GradeSchool
+import "wren-testie/testie" for Testie, Expect
 
-Testie.test("Grade School") { |do, skip|
+Testie.test("GradeSchool") { |do, skip|
   do.test("Roster is empty when no student is added") {
     var school = GradeSchool.new()
     Expect.value(school.roster).toEqual([])
@@ -9,44 +9,65 @@ Testie.test("Grade School") { |do, skip|
 
   skip.test("Add a student") {
     var school = GradeSchool.new()
-    Expect.value(school.add("Aimee", 2)).toBe(true)
+    Expect.value(school.add("Aimee", 2)).toEqual(true)
+  }
+
+  skip.test("Student is added to the roster") {
+    var school = GradeSchool.new()
+    school.addAll([["Aimee", 2]])
     Expect.value(school.roster).toEqual(["Aimee"])
   }
 
   skip.test("Adding multiple students in the same grade in the roster") {
     var school = GradeSchool.new()
-    Expect.value(school.add("Blair", 2)).toBe(true)
-    Expect.value(school.add("James", 2)).toBe(true)
-    Expect.value(school.add("Paul", 2)).toBe(true)
+    Expect.value(school.add("Blair", 2)).toEqual(true)
+    Expect.value(school.add("James", 2)).toEqual(true)
+    Expect.value(school.add("Paul", 2)).toEqual(true)
+  }
+
+  skip.test("Multiple students in the same grade are added to the roster") {
+    var school = GradeSchool.new()
+    school.addAll([["Blair", 2], ["James", 2], ["Paul", 2]])
     Expect.value(school.roster).toEqual(["Blair", "James", "Paul"])
   }
 
   skip.test("Cannot add student to same grade in the roster more than once") {
     var school = GradeSchool.new()
-    Expect.value(school.addAll([
-      ["Blair", 2],
-      ["James", 2],
-      ["James", 2],
-      ["Paul", 2],
-    ])).toBe([true, true, false, true])
+    Expect.value(school.add("Blair", 2)).toEqual(true)
+    Expect.value(school.add("James", 2)).toEqual(true)
+    Expect.value(school.add("James", 2)).toEqual(false)
+    Expect.value(school.add("Paul", 2)).toEqual(true)
+  }
+
+  skip.test("Student not added to same grade in the roster more than once") {
+    var school = GradeSchool.new()
+    school.addAll([["Blair", 2], ["James", 2], ["James", 2], ["Paul", 2]])
     Expect.value(school.roster).toEqual(["Blair", "James", "Paul"])
   }
 
   skip.test("Adding students in multiple grades") {
     var school = GradeSchool.new()
-    Expect.value(school.add("Chelsea", 3)).toBe(true)
-    Expect.value(school.add("Logan", 7)).toBe(true)
+    Expect.value(school.add("Chelsea", 3)).toEqual(true)
+    Expect.value(school.add("Logan", 7)).toEqual(true)
+  }
+
+  skip.test("Students in multiple grades are added to the roster") {
+    var school = GradeSchool.new()
+    school.addAll([["Chelsea", 3], ["Logan", 7]])
     Expect.value(school.roster).toEqual(["Chelsea", "Logan"])
   }
 
   skip.test("Cannot add same student to multiple grades in the roster") {
     var school = GradeSchool.new()
-    Expect.value(school.addAll([
-      ["Blair", 2],
-      ["James", 2],
-      ["James", 3],
-      ["Paul", 3],
-    ])).toBe([true, true, false, true])
+    Expect.value(school.add("Blair", 2)).toEqual(true)
+    Expect.value(school.add("James", 2)).toEqual(true)
+    Expect.value(school.add("James", 3)).toEqual(false)
+    Expect.value(school.add("Paul", 3)).toEqual(true)
+  }
+
+  skip.test("Student not added to multiple grades in the roster") {
+    var school = GradeSchool.new()
+    school.addAll([["Blair", 2], ["James", 2], ["James", 3], ["Paul", 3]])
     Expect.value(school.roster).toEqual(["Blair", "James", "Paul"])
   }
 

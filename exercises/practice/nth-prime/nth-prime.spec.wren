@@ -10,10 +10,6 @@ Testie.test("NthPrime.prime()") { |do, skip|
     Expect.value(NthPrime.prime(2)).toEqual(3)
   }
 
-  skip.test("third prime") {
-    Expect.value(NthPrime.prime(3)).toEqual(5)
-  }
-
   skip.test("sixth prime") {
     Expect.value(NthPrime.prime(6)).toEqual(13)
   }

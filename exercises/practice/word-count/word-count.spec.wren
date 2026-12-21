@@ -3,12 +3,12 @@ import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Words") { |do, skip|
   do.test("count one word") {
-    var expectedCounts = { "word": 1 }
+    var expectedCounts = {"word": 1}
     Expect.value(Words.count("word")).toEqual(expectedCounts)
   }
 
   skip.test("count one of each word") {
-    var expectedCounts = { "one": 1, "of": 1, "each": 1 }
+    var expectedCounts = {"one": 1, "of": 1, "each": 1}
     Expect.value(Words.count("one of each")).toEqual(expectedCounts)
   }
 
@@ -20,26 +20,16 @@ Testie.test("Words") { |do, skip|
       "red": 1,
       "blue": 1,
     }
-    Expect.value(Words.count("one fish two fish red fish blue fish")).toEqual(
-      expectedCounts
-    )
+    Expect.value(Words.count("one fish two fish red fish blue fish")).toEqual(expectedCounts)
   }
 
   skip.test("handles cramped lists") {
-    var expectedCounts = {
-      "one": 1,
-      "two": 1,
-      "three": 1,
-    }
+    var expectedCounts = {"one": 1, "two": 1, "three": 1}
     Expect.value(Words.count("one,two,three")).toEqual(expectedCounts)
   }
 
   skip.test("handles expanded lists") {
-    var expectedCounts = {
-      "one": 1,
-      "two": 1,
-      "three": 1,
-    }
+    var expectedCounts = {"one": 1, "two": 1, "three": 1}
     Expect.value(Words.count("one,\ntwo,\nthree")).toEqual(expectedCounts)
   }
 
@@ -51,26 +41,16 @@ Testie.test("Words") { |do, skip|
       "java": 1,
       "javascript": 1,
     }
-    Expect.value(Words.count("car: carpet as java: javascript!!&@$\%^&")).toEqual(
-      expectedCounts
-    )
+    Expect.value(Words.count("car: carpet as java: javascript!!&@$\%^&")).toEqual(expectedCounts)
   }
 
   skip.test("include numbers") {
-    var expectedCounts = {
-      "testing": 2,
-      "1": 1,
-      "2": 1,
-      "33": 1
-    }
-    Expect.value(Words.count("testing, 1, 2, 33 testing")).toEqual(expectedCounts)
+    var expectedCounts = {"testing": 2, "1": 1, "2": 1}
+    Expect.value(Words.count("testing, 1, 2 testing")).toEqual(expectedCounts)
   }
 
   skip.test("normalize case") {
-    var expectedCounts = {
-      "go": 3,
-      "stop": 2,
-    }
+    var expectedCounts = {"go": 3, "stop": 2}
     Expect.value(Words.count("go Go GO Stop stop")).toEqual(expectedCounts)
   }
 
@@ -85,9 +65,7 @@ Testie.test("Words") { |do, skip|
       "getting": 1,
       "it": 1,
     }
-    Expect.value(Words.count("First: don't laugh. Then: don't cry. You're getting it.")).toEqual(
-      expectedCounts
-    )
+    Expect.value(Words.count("'First: don't laugh. Then: don't cry. You're getting it.'")).toEqual(expectedCounts)
   }
 
   skip.test("with quotations") {
@@ -99,9 +77,7 @@ Testie.test("Words") { |do, skip|
       "large": 2,
       "and": 1,
     }
-    Expect.value(Words.count("Joe can't tell between 'large' and large.")).toEqual(
-      expectedCounts
-    )
+    Expect.value(Words.count("Joe can't tell between 'large' and large.")).toEqual(expectedCounts)
   }
 
   skip.test("substrings from the beginning") {
@@ -115,33 +91,21 @@ Testie.test("Words") { |do, skip|
       "and": 1,
       "a": 1,
     }
-    Expect.value(Words.count("Joe can't tell between app, apple and a.")).toEqual(
-      expectedCounts
-    )
+    Expect.value(Words.count("Joe can't tell between app, apple and a.")).toEqual(expectedCounts)
   }
 
   skip.test("multiple spaces not detected as a word") {
-    var expectedCounts = {
-      "multiple": 1,
-      "whitespaces": 1,
-    }
+    var expectedCounts = {"multiple": 1, "whitespaces": 1}
     Expect.value(Words.count(" multiple   whitespaces")).toEqual(expectedCounts)
   }
 
   skip.test("alternating word separators not detected as a word") {
-    var expectedCounts = {
-      "one": 1,
-      "two": 1,
-      "three": 1
-    }
+    var expectedCounts = {"one": 1, "two": 1, "three": 1}
     Expect.value(Words.count(",\n,one,\n ,two \n 'three'")).toEqual(expectedCounts)
   }
 
   skip.test("quotation for word with apostrophe") {
-    var expectedCounts = {
-      "can": 1,
-      "can't": 2,
-    }
+    var expectedCounts = {"can": 1, "can't": 2}
     Expect.value(Words.count("can, can't, 'can't'")).toEqual(expectedCounts)
   }
 }

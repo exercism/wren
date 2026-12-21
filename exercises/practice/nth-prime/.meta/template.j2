@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(title="NthPrime.prime()") }}
+{% for case in cases %}
+{{ m.expect(case, "NthPrime.prime(" ~ case.input.number | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

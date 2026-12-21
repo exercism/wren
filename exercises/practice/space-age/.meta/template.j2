@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Space", title="Space Age") }}
+{% for case in cases %}
+{{ m.expect(case, "Space.age(" ~ case.input.planet | lower | wren ~ ", " ~ case.input.seconds | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

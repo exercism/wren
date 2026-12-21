@@ -1,21 +1,21 @@
-import "wren-testie/testie" for Testie, Expect
 import "./bank-account" for BankAccount
+import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Bank account") { |do, skip|
-  do.test("newly opened account has zero balance") {
+  do.test("Newly opened account has zero balance") {
     var account = BankAccount.new()
     account.open()
     Expect.value(account.balance).toEqual(0)
   }
 
-  skip.test("can deposit money") {
+  skip.test("Single deposit") {
     var account = BankAccount.new()
     account.open()
     account.deposit(100)
     Expect.value(account.balance).toEqual(100)
   }
 
-  skip.test("can deposit money sequentially") {
+  skip.test("Multiple deposits") {
     var account = BankAccount.new()
     account.open()
     account.deposit(100)
@@ -23,7 +23,7 @@ Testie.test("Bank account") { |do, skip|
     Expect.value(account.balance).toEqual(150)
   }
 
-  skip.test("can withdraw money") {
+  skip.test("Withdraw once") {
     var account = BankAccount.new()
     account.open()
     account.deposit(100)
@@ -31,16 +31,16 @@ Testie.test("Bank account") { |do, skip|
     Expect.value(account.balance).toEqual(25)
   }
 
-  skip.test("can withdraw money sequentially") {
+  skip.test("Withdraw twice") {
     var account = BankAccount.new()
     account.open()
     account.deposit(100)
-    account.withdraw(20)
     account.withdraw(80)
+    account.withdraw(20)
     Expect.value(account.balance).toEqual(0)
   }
 
-  skip.test("can do multiple operations sequentially") {
+  skip.test("Can do multiple operations sequentially") {
     var account = BankAccount.new()
     account.open()
     account.deposit(100)
@@ -51,7 +51,7 @@ Testie.test("Bank account") { |do, skip|
     Expect.value(account.balance).toEqual(20)
   }
 
-  skip.test("checking balance of closed account throws error") {
+  skip.test("Cannot check balance of closed account") {
     var account = BankAccount.new()
     account.open()
     account.close()
@@ -60,7 +60,7 @@ Testie.test("Bank account") { |do, skip|
     }.abortsWith("Bank account error")
   }
 
-  skip.test("deposit into closed account throws error") {
+  skip.test("Cannot deposit into closed account") {
     var account = BankAccount.new()
     account.open()
     account.close()
@@ -69,14 +69,14 @@ Testie.test("Bank account") { |do, skip|
     }.abortsWith("Bank account error")
   }
 
-  skip.test("deposit into unopened account throws error") {
+  skip.test("Cannot deposit into unopened account") {
     var account = BankAccount.new()
     Expect.that {
       account.deposit(50)
     }.abortsWith("Bank account error")
   }
 
-  skip.test("withdraw from closed account throws error") {
+  skip.test("Cannot withdraw from closed account") {
     var account = BankAccount.new()
     account.open()
     account.close()
@@ -85,14 +85,14 @@ Testie.test("Bank account") { |do, skip|
     }.abortsWith("Bank account error")
   }
 
-  skip.test("close unopened account throws error") {
+  skip.test("Cannot close an account that was not opened") {
     var account = BankAccount.new()
     Expect.that {
       account.close()
     }.abortsWith("Bank account error")
   }
 
-  skip.test("open already opened account throws error") {
+  skip.test("Cannot open an already opened account") {
     var account = BankAccount.new()
     account.open()
     Expect.that {
@@ -100,7 +100,7 @@ Testie.test("Bank account") { |do, skip|
     }.abortsWith("Bank account error")
   }
 
-  skip.test("reopened account does not retain balance") {
+  skip.test("Reopened account does not retain balance") {
     var account = BankAccount.new()
     account.open()
     account.deposit(50)
@@ -109,7 +109,7 @@ Testie.test("Bank account") { |do, skip|
     Expect.value(account.balance).toEqual(0)
   }
 
-  skip.test("cannot withdraw more than deposited") {
+  skip.test("Cannot withdraw more than deposited") {
     var account = BankAccount.new()
     account.open()
     account.deposit(25)
@@ -118,7 +118,7 @@ Testie.test("Bank account") { |do, skip|
     }.abortsWith("Bank account error")
   }
 
-  skip.test("cannot withdraw negative amount") {
+  skip.test("Cannot withdraw negative") {
     var account = BankAccount.new()
     account.open()
     account.deposit(100)
@@ -127,7 +127,7 @@ Testie.test("Bank account") { |do, skip|
     }.abortsWith("Bank account error")
   }
 
-  skip.test("cannot deposit negative amount") {
+  skip.test("Cannot deposit negative") {
     var account = BankAccount.new()
     account.open()
     Expect.that {
