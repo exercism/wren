@@ -79,50 +79,50 @@ Testie.test("Wordy") { |do, skip|
   }
 
   skip.test("unknown operation") {
-    Expect.that { Wordy.answer("What is 52 cubed?") }.abortsWith(
-      "Unknown operation"
-    )
+    Expect.that {
+      Wordy.answer("What is 52 cubed?")
+    }.abortsWith("Unknown operation")
   }
 
   skip.test("Non math question") {
-    Expect.that { Wordy.answer("Who is the President of the United States?") }.abortsWith(
-      "Unknown operation"
-    )
+    Expect.that {
+      Wordy.answer("Who is the President of the United States?")
+    }.abortsWith("Unknown operation")
   }
 
   skip.test("reject problem missing an operand") {
-    Expect.that { Wordy.answer("What is 1 plus?") }.abortsWith(
-      "Syntax error"
-    )
+    Expect.that {
+      Wordy.answer("What is 1 plus?")
+    }.abortsWith("Syntax error")
   }
 
   skip.test("reject problem with no operands or operators") {
-    Expect.that { Wordy.answer("What is?") }.abortsWith(
-      "Syntax error"
-    )
+    Expect.that {
+      Wordy.answer("What is?")
+    }.abortsWith("Syntax error")
   }
 
   skip.test("reject two operations in a row") {
-    Expect.that { Wordy.answer("What is 1 plus plus 2?") }.abortsWith(
-      "Syntax error"
-    )
+    Expect.that {
+      Wordy.answer("What is 1 plus plus 2?")
+    }.abortsWith("Syntax error")
   }
 
   skip.test("reject two numbers in a row") {
-    Expect.that { Wordy.answer("What is 1 plus 2 1?") }.abortsWith(
-      "Syntax error"
-    )
+    Expect.that {
+      Wordy.answer("What is 1 plus 2 1?")
+    }.abortsWith("Syntax error")
   }
 
   skip.test("reject postfix notation") {
-    Expect.that { Wordy.answer("What is 1 2 plus?") }.abortsWith(
-      "Syntax error"
-    )
+    Expect.that {
+      Wordy.answer("What is 1 2 plus?")
+    }.abortsWith("Syntax error")
   }
 
   skip.test("reject prefix notation") {
-    Expect.that { Wordy.answer("What is plus 1 2?") }.abortsWith(
-      "Syntax error"
-    )
+    Expect.that {
+      Wordy.answer("What is plus 1 2?")
+    }.abortsWith("Syntax error")
   }
 }

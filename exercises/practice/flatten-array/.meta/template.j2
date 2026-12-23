@@ -1,0 +1,21 @@
+{% import "macros.j2" as m with context %}
+{#- A nested list, indented to show its structure: a list of several elements
+    that holds a list puts each element on its own line; any other list goes
+    on one line. `indent` is that of the statement the list appears in. -#}
+{% macro nested(value, indent) -%}
+{% if value is sequence and value | length > 1 and value | select("sequence") | list %}
+[
+{% for v in value %}
+{{ " " * (indent + 2) }}{{ nested(v, indent + 2) }},
+{% endfor %}
+{{ " " * indent }}]
+{%- else %}{{ value | wren }}{% endif %}
+{%- endmacro %}
+{{ m.begin(imports="Flatten", title="Flatten Array") }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var nested = {{ nested(case.input.array, 4) }}
+    Expect.value(Flatten.flatten(nested)).toEqual({{ case.expected | wren }})
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

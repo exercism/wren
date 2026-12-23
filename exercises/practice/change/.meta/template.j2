@@ -1,0 +1,14 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% set call = "Change.findMinimumCoins(" ~ case.input.target | wren ~ ", " ~ case.input.coins | wren ~ ")" %}
+{% call m.test(case) %}
+{% if case is error %}
+{{ m.aborts(case, call) }}
+{% else %}
+    var result = {{ call }}
+    Expect.value(result).toEqual({{ case.expected | wren }})
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

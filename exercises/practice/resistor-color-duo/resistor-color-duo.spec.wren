@@ -1,5 +1,5 @@
-import "wren-testie/testie" for Testie, Expect
 import "./resistor-color-duo" for ResistorDuo
+import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Resistor Color Duo") { |do, skip|
   do.test("Brown and black") {
@@ -25,7 +25,7 @@ Testie.test("Resistor Color Duo") { |do, skip|
   skip.test("Ignore additional colors") {
     Expect.value(ResistorDuo.decodedValue(["green", "brown", "orange"])).toEqual(51)
   }
- 
+
   skip.test("Black and brown, one-digit") {
     Expect.value(ResistorDuo.decodedValue(["black", "brown"])).toEqual(1)
   }

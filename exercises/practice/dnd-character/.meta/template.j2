@@ -1,0 +1,28 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Character, Util", title="D&D Character") }}
+{% for case in cases %}
+{% if case.property == "modifier" %}
+{{ m.expect(case, "Util.abilityModifier(" ~ case.input.score | wren ~ ")") }}
+{% elif case.property == "ability" %}
+{% call m.test(case) %}
+    Expect.value(Character.rollAbility()).toBeLessThanOrEqual(18)
+    Expect.value(Character.rollAbility()).toBeGreaterThanOrEqual(3)
+{% endcall %}
+{% else %}
+{# The expected value maps each property to a rule, e.g. "strength >= 3 && strength <= 18". #}
+{% call m.test(case) %}
+    var character = Character.new()
+{% for name, rule in case.expected.items() %}
+{% if "modifier" in rule %}
+    Expect.value(character.hitpoints).toEqual(10 + Util.abilityModifier(character.constitution))
+{% elif "==" in rule %}
+    Expect.value(character.{{ name }}).toEqual(character.{{ name }})
+{% else %}
+    Expect.value(character.{{ name }}).toBeLessThanOrEqual(18)
+    Expect.value(character.{{ name }}).toBeGreaterThanOrEqual(3)
+{% endif %}
+{% endfor %}
+{% endcall %}
+{% endif %}
+{% endfor %}
+{{ m.end() }}

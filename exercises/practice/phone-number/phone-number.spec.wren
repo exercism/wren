@@ -3,21 +3,15 @@ import "wren-testie/testie" for Testie, Expect
 
 Testie.test("PhoneNumber") { |do, skip|
   do.test("cleans the number") {
-    var actual = PhoneNumber.clean("(223) 456-7890")
-    var expected = "2234567890"
-    Expect.value(actual).toEqual(expected)
+    Expect.value(PhoneNumber.clean("(223) 456-7890")).toEqual("2234567890")
   }
 
   skip.test("cleans numbers with dots") {
-    var actual = PhoneNumber.clean("223.456.7890")
-    var expected = "2234567890"
-    Expect.value(actual).toEqual(expected)
+    Expect.value(PhoneNumber.clean("223.456.7890")).toEqual("2234567890")
   }
 
   skip.test("cleans numbers with multiple spaces") {
-    var actual = PhoneNumber.clean("223 456   7890   ")
-    var expected = "2234567890"
-    Expect.value(actual).toEqual(expected)
+    Expect.value(PhoneNumber.clean("223 456   7890   ")).toEqual("2234567890")
   }
 
   skip.test("invalid when 9 digits") {
@@ -33,15 +27,11 @@ Testie.test("PhoneNumber") { |do, skip|
   }
 
   skip.test("valid when 11 digits and starting with 1") {
-    var actual = PhoneNumber.clean("12234567890")
-    var expected = "2234567890"
-    Expect.value(actual).toEqual(expected)
+    Expect.value(PhoneNumber.clean("12234567890")).toEqual("2234567890")
   }
 
   skip.test("valid when 11 digits and starting with 1 even with punctuation") {
-    var actual = PhoneNumber.clean("+1 (223) 456-7890")
-    var expected = "2234567890"
-    Expect.value(actual).toEqual(expected)
+    Expect.value(PhoneNumber.clean("+1 (223) 456-7890")).toEqual("2234567890")
   }
 
   skip.test("invalid when more than 11 digits") {

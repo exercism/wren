@@ -3,31 +3,31 @@ import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Diamond") { |do, skip|
   do.test("Degenerate case with a single 'A' row") {
-    Expect.that(Diamond.rows("A")).toEqual(["A"])
+    Expect.value(Diamond.rows("A")).toEqual([
+      "A",
+    ])
   }
 
   skip.test("Degenerate case with no row containing 3 distinct groups of spaces") {
-    // prettier-ignore
-    Expect.that(Diamond.rows("B")).toEqual([
+    Expect.value(Diamond.rows("B")).toEqual([
       " A ",
       "B B",
-      " A "
+      " A ",
     ])
   }
 
   skip.test("Smallest non-degenerate case with odd diamond side length") {
-    // prettier-ignore
-    Expect.that(Diamond.rows("C")).toEqual([
+    Expect.value(Diamond.rows("C")).toEqual([
       "  A  ",
       " B B ",
       "C   C",
       " B B ",
-      "  A  "
+      "  A  ",
     ])
   }
 
   skip.test("Smallest non-degenerate case with even diamond side length") {
-    Expect.that(Diamond.rows("D")).toEqual([
+    Expect.value(Diamond.rows("D")).toEqual([
       "   A   ",
       "  B B  ",
       " C   C ",
@@ -39,7 +39,7 @@ Testie.test("Diamond") { |do, skip|
   }
 
   skip.test("Largest possible diamond") {
-    Expect.that(Diamond.rows("Z")).toEqual([
+    Expect.value(Diamond.rows("Z")).toEqual([
       "                         A                         ",
       "                        B B                        ",
       "                       C   C                       ",

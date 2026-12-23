@@ -1,0 +1,15 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="TwoBucket, TwoBucketError", title="Two Bucket") }}
+{% for case in cases %}
+{% call m.test(case) %}
+{% if case is error %}
+    Expect.that {
+      TwoBucket.measure({{ case.input | wren }})
+    }.abortsWith(TwoBucketError)
+{% else %}
+    var result = TwoBucket.measure({{ case.input | wren }})
+    Expect.value(result).toEqual({{ case.expected | wren }})
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="ResistorDuo", title="Resistor Color Duo") }}
+{% for case in cases %}
+{{ m.expect(case, "ResistorDuo.decodedValue(" ~ case.input.colors | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

@@ -1,0 +1,59 @@
+{% import "macros.j2" as m with context %}
+{#
+  The suite creates the files to search before each test and deletes them
+  afterwards, so it is built with Testie.new and run at the end instead of
+  using m.begin. With no flags, the two-argument grep is called.
+#}
+import "wren-testie/testie" for Testie, Expect
+import "./grep" for Grep
+import "io" for File
+
+var testSuite = Testie.new("Grep") { |do, skip|
+{% for case in cases %}
+{% set input = case.input %}
+{% call m.test(case) %}
+    var expected = {{ case.expected | wren_rows }}
+{% if input.flags %}
+    Expect.value(Grep.grep({{ input.pattern | wren }}, {{ input.files | wren }}, {{ input.flags | wren }})).toEqual(expected)
+{% else %}
+    Expect.value(Grep.grep({{ input.pattern | wren }}, {{ input.files | wren }})).toEqual(expected)
+{% endif %}
+{% endcall %}
+{% endfor %}
+}
+
+var TEXT = {
+  "iliad.txt": "Achilles sing, O Goddess! Peleus' son;
+His wrath pernicious, who ten thousand woes
+Caused to Achaia's host, sent many a soul
+Illustrious into Ades premature,
+And Heroes gave (so stood the will of Jove)
+To dogs and to all ravening fowls a prey,
+When fierce dispute had separated once
+The noble Chief Achilles from the son
+Of Atreus, Agamemnon, King of men.",
+  "paradise-lost.txt": "Of Mans First Disobedience, and the Fruit
+Of that Forbidden Tree, whose mortal tast
+Brought Death into the World, and all our woe,
+With loss of Eden, till one greater Man
+Restore us, and regain the blissful Seat,
+Sing Heav'nly Muse, that on the secret top
+Of Oreb, or of Sinai, didst inspire
+That Shepherd, who first taught the chosen Seed",
+  "midsummer-night.txt": "I do entreat your grace to pardon me.
+I know not by what power I am made bold,
+Nor how it may concern my modesty,
+In such a presence here to plead my thoughts;
+But I beseech your grace that I may know
+The worst that may befall me in this case,
+If I refuse to wed Demetrius."
+}
+
+testSuite.beforeEach {
+  TEXT.each { |entry|
+    File.create(entry.key) { |fd| fd.writeBytes(entry.value) }
+  }
+}
+testSuite.afterEach { TEXT.keys.each {|file| File.delete(file)} }
+
+testSuite.run()

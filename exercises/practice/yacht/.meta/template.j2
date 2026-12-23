@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{{ m.expect(case, "Yacht.score(" ~ case.input.dice | wren ~ ", " ~ case.input.category | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

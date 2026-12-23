@@ -1,0 +1,8 @@
+{% import "macros.j2" as m with context %}
+{# The groups are part of the test names: descriptions such as "no sides are equal" recur. #}
+{{ m.begin() }}
+{% for case in cases %}
+{% set actual = "Triangle.new(" ~ case.input.sides | join(", ") ~ ").is" ~ case.property | pascal %}
+{{ m.expect(case, actual, name=case.full_description) }}
+{% endfor %}
+{{ m.end() }}

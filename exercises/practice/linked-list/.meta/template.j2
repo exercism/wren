@@ -1,0 +1,33 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="LinkedList", title="Linked List") }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var list = LinkedList.new()
+{% for op in case.input.operations %}
+{# `count` is a getter; the other operations are methods. #}
+{% set call = "list.count" if op.operation == "count" else "list." ~ op.operation ~ "(" ~ (op.value | wren if "value" in op else "") ~ ")" %}
+{% if "expected" in op %}
+    Expect.value({{ call }}).toEqual({{ op.expected | wren }})
+{% else %}
+    {{ call }}
+{% endif %}
+{% endfor %}
+{% endcall %}
+{% endfor %}
+
+  // bonus test: uncomment for extra credit
+  /*
+  skip.test("iteration") {
+    var list = LinkedList.new()
+    list.push(10)
+    list.push(20)
+    list.push(30)
+    list.push(40)
+    var result = []
+    for (value in list) {
+      result.add(value / 2)
+    }
+    Expect.value(result).toEqual([5, 10, 15, 20])
+  }
+  */
+{{ m.end() }}

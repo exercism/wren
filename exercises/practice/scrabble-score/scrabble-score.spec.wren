@@ -1,5 +1,5 @@
-import "wren-testie/testie" for Testie, Expect
 import "./scrabble-score" for Scrabble
+import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Scrabble") { |do, skip|
   do.test("lowercase letter") {

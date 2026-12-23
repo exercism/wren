@@ -3,68 +3,46 @@ import "wren-testie/testie" for Testie, Expect
 
 Testie.test("SecretHandshake") { |do, skip|
   do.test("wink for 1") {
-    var actual = SecretHandshake.commands(1)
-    var expected = ["wink"]
-    Expect.value(actual).toEqual(expected)
+    Expect.value(SecretHandshake.commands(1)).toEqual(["wink"])
   }
 
   skip.test("double blink for 10") {
-    var actual = SecretHandshake.commands(2)
-    var expected = ["double blink"]
-    Expect.value(actual).toEqual(expected)
+    Expect.value(SecretHandshake.commands(2)).toEqual(["double blink"])
   }
 
   skip.test("close your eyes for 100") {
-    var actual = SecretHandshake.commands(4)
-    var expected = ["close your eyes"]
-    Expect.value(actual).toEqual(expected)
+    Expect.value(SecretHandshake.commands(4)).toEqual(["close your eyes"])
   }
 
   skip.test("jump for 1000") {
-    var actual = SecretHandshake.commands(8)
-    var expected = ["jump"]
-    Expect.value(actual).toEqual(expected)
+    Expect.value(SecretHandshake.commands(8)).toEqual(["jump"])
   }
 
   skip.test("combine two actions") {
-    var actual = SecretHandshake.commands(3)
-    var expected = ["wink", "double blink"]
-    Expect.value(actual).toEqual(expected)
+    Expect.value(SecretHandshake.commands(3)).toEqual(["wink", "double blink"])
   }
 
   skip.test("reverse two actions") {
-    var actual = SecretHandshake.commands(19)
-    var expected = ["double blink", "wink"]
-    Expect.value(actual).toEqual(expected)
+    Expect.value(SecretHandshake.commands(19)).toEqual(["double blink", "wink"])
   }
 
   skip.test("reversing one action gives the same action") {
-    var actual = SecretHandshake.commands(24)
-    var expected = ["jump"]
-    Expect.value(actual).toEqual(expected)
+    Expect.value(SecretHandshake.commands(24)).toEqual(["jump"])
   }
 
   skip.test("reversing no actions still gives no actions") {
-    var actual = SecretHandshake.commands(16)
-    var expected = []
-    Expect.value(actual).toEqual(expected)
+    Expect.value(SecretHandshake.commands(16)).toEqual([])
   }
 
   skip.test("all possible actions") {
-    var actual = SecretHandshake.commands(15)
-    var expected = ["wink", "double blink", "close your eyes", "jump"]
-    Expect.value(actual).toEqual(expected)
+    Expect.value(SecretHandshake.commands(15)).toEqual(["wink", "double blink", "close your eyes", "jump"])
   }
 
   skip.test("reverse all possible actions") {
-    var actual = SecretHandshake.commands(31)
-    var expected = ["jump", "close your eyes", "double blink", "wink"]
-    Expect.value(actual).toEqual(expected)
+    Expect.value(SecretHandshake.commands(31)).toEqual(["jump", "close your eyes", "double blink", "wink"])
   }
 
   skip.test("do nothing for zero") {
-    var actual = SecretHandshake.commands(0)
-    var expected = []
-    Expect.value(actual).toEqual(expected)
+    Expect.value(SecretHandshake.commands(0)).toEqual([])
   }
 }

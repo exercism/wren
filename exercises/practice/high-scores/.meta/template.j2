@@ -1,0 +1,33 @@
+{% import "macros.j2" as m with context %}
+{# Properties that read one getter and then check another: property -> [first, second]. #}
+{% set after = {
+  "latestAfterTopThree": ["personalTopThree", "latest"],
+  "scoresAfterTopThree": ["personalTopThree", "scores"],
+  "latestAfterBest": ["personalBest", "latest"],
+  "scoresAfterBest": ["personalBest", "scores"],
+} %}
+{{ m.begin() }}
+{% for case in cases %}
+{% set scores = case.input.scores | wren %}
+{% if case.property in after %}
+{% set first, second = after[case.property] %}
+{% call m.test(case) %}
+    var highScores = HighScores.new({{ scores }})
+    highScores.{{ first }}
+    Expect.value(highScores.{{ second }}).toEqual({{ case.expected | wren }})
+{% endcall %}
+{% elif case.property == "scoresAfterAddingToInput" %}
+{% call m.test(case) %}
+    var input = {{ scores }}
+    var highScores = HighScores.new(input)
+    input.add({{ case.input.add }})
+    Expect.value(highScores.scores).toEqual({{ case.expected | wren }})
+{% endcall %}
+{% else %}
+{% call m.test(case) %}
+    var highScores = HighScores.new({{ scores }})
+    Expect.value(highScores.{{ case.property }}).toEqual({{ case.expected | wren }})
+{% endcall %}
+{% endif %}
+{% endfor %}
+{{ m.end() }}

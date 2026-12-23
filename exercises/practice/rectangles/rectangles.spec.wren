@@ -1,17 +1,23 @@
-import "wren-testie/testie" for Testie, Expect
 import "./rectangles" for Rectangles
+import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Rectangles") { |do, skip|
   do.test("no rows") {
     var r = Rectangles.new([])
     Expect.value(r.count).toEqual(0)
   }
+
   skip.test("no columns") {
-    var r = Rectangles.new([""])
+    var r = Rectangles.new([
+      "",
+    ])
     Expect.value(r.count).toEqual(0)
   }
+
   skip.test("no rectangles") {
-    var r = Rectangles.new([" "])
+    var r = Rectangles.new([
+      " ",
+    ])
     Expect.value(r.count).toEqual(0)
   }
 
@@ -19,7 +25,7 @@ Testie.test("Rectangles") { |do, skip|
     var r = Rectangles.new([
       "+-+",
       "| |",
-      "+-+"
+      "+-+",
     ])
     Expect.value(r.count).toEqual(1)
   }
@@ -30,7 +36,7 @@ Testie.test("Rectangles") { |do, skip|
       "  | |",
       "+-+-+",
       "| |  ",
-      "+-+  "
+      "+-+  ",
     ])
     Expect.value(r.count).toEqual(2)
   }
@@ -41,7 +47,7 @@ Testie.test("Rectangles") { |do, skip|
       "  | |",
       "+-+-+",
       "| | |",
-      "+-+-+"
+      "+-+-+",
     ])
     Expect.value(r.count).toEqual(5)
   }
@@ -49,7 +55,7 @@ Testie.test("Rectangles") { |do, skip|
   skip.test("rectangle of height 1 is counted") {
     var r = Rectangles.new([
       "+--+",
-      "+--+"
+      "+--+",
     ])
     Expect.value(r.count).toEqual(1)
   }
@@ -58,7 +64,7 @@ Testie.test("Rectangles") { |do, skip|
     var r = Rectangles.new([
       "++",
       "||",
-      "++"
+      "++",
     ])
     Expect.value(r.count).toEqual(1)
   }
@@ -66,22 +72,9 @@ Testie.test("Rectangles") { |do, skip|
   skip.test("1x1 square is counted") {
     var r = Rectangles.new([
       "++",
-      "++"
+      "++",
     ])
     Expect.value(r.count).toEqual(1)
-  }
-
-  skip.test("rectangles must have four sides") {
-    var r = Rectangles.new([
-      "+-+ +-+",
-      "| | | |",
-      "+-+-+-+",
-      "  | |  ",
-      "+-+-+-+",
-      "| | | |",
-      "+-+ +-+"
-    ])
-    Expect.value(r.count).toEqual(5)
   }
 
   skip.test("only complete rectangles are counted") {
@@ -90,7 +83,7 @@ Testie.test("Rectangles") { |do, skip|
       "    |",
       "+-+-+",
       "| | -",
-      "+-+-+"
+      "+-+-+",
     ])
     Expect.value(r.count).toEqual(1)
   }
@@ -101,7 +94,7 @@ Testie.test("Rectangles") { |do, skip|
       "|      |    |",
       "+---+--+    |",
       "|   |       |",
-      "+---+-------+"
+      "+---+-------+",
     ])
     Expect.value(r.count).toEqual(3)
   }
@@ -112,7 +105,7 @@ Testie.test("Rectangles") { |do, skip|
       "|      |    |",
       "+------+    |",
       "|   |       |",
-      "+---+-------+"
+      "+---+-------+",
     ])
     Expect.value(r.count).toEqual(2)
   }
@@ -126,8 +119,21 @@ Testie.test("Rectangles") { |do, skip|
       "+---+--+--+-+",
       "+---+--+--+-+",
       "+------+  | |",
-      "          +-+"
+      "          +-+",
     ])
     Expect.value(r.count).toEqual(60)
+  }
+
+  skip.test("rectangles must have four sides") {
+    var r = Rectangles.new([
+      "+-+ +-+",
+      "| | | |",
+      "+-+-+-+",
+      "  | |  ",
+      "+-+-+-+",
+      "| | | |",
+      "+-+ +-+",
+    ])
+    Expect.value(r.count).toEqual(5)
   }
 }

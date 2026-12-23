@@ -1,0 +1,18 @@
+{% import "macros.j2" as m with context %}
+{# Verses are separated by a blank line; one verse is recited with a single argument. #}
+{{ m.begin(title="Twelve Days") }}
+{% for case in cases %}
+{% set input = case.input %}
+{% call m.test(case) %}
+    var expected =
+{% for verse in case.expected %}
+      {{ (verse ~ "\n") | wren if loop.last else (verse ~ "\n\n") | wren ~ " +" }}
+{% endfor %}
+{% if input.startVerse == input.endVerse %}
+    Expect.value(TwelveDays.recite({{ input.startVerse }})).toEqual(expected)
+{% else %}
+    Expect.value(TwelveDays.recite({{ input.startVerse }}, {{ input.endVerse }})).toEqual(expected)
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

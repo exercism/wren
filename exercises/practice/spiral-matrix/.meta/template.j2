@@ -1,0 +1,9 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var m = SpiralMatrix.new({{ case.input.size | wren }})
+    Expect.value(m.toList).toEqual({{ case.expected | wren_rows }})
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

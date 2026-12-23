@@ -1,7 +1,7 @@
 import "./collatz-conjecture" for Collatz
 import "wren-testie/testie" for Testie, Expect
 
-Testie.test("Collatz.steps()") { |do, skip|
+Testie.test("Collatz") { |do, skip|
   do.test("zero steps for one") {
     Expect.value(Collatz.steps(1)).toEqual(0)
   }

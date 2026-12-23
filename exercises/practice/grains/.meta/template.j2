@@ -1,0 +1,8 @@
+{% import "macros.j2" as m with context %}
+{# The largest counts are beyond 2^53, which the wren filter refuses, so the expected values are written digit for digit. #}
+{{ m.begin() }}
+{% for case in cases %}
+{% set actual = "Grains.square(" ~ case.input.square | wren ~ ")" if case.property == "square" else "Grains.total" %}
+{{ m.expect(case, actual, case.expected | string) }}
+{% endfor %}
+{{ m.end() }}

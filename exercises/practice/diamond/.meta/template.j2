@@ -1,0 +1,8 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    Expect.value(Diamond.rows({{ case.input.letter | wren }})).toEqual({{ case.expected | wren_rows }})
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

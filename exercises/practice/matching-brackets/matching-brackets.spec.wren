@@ -1,7 +1,7 @@
 import "./matching-brackets" for Brackets
 import "wren-testie/testie" for Testie, Expect
 
-Testie.test("Matching Brackets") { |do, skip|
+Testie.test("Brackets") { |do, skip|
   do.test("paired square brackets") {
     Expect.value(Brackets.isPaired("[]")).toEqual(true)
   }
@@ -79,10 +79,6 @@ Testie.test("Matching Brackets") { |do, skip|
   }
 
   skip.test("complex latex expression") {
-    Expect.value(
-      Brackets.isPaired(
-        "\\left(\\begin{array}{cc} \\frac{1}{3} & x\\\\ \\mathrm{e}^{x} &... x^2 \\end{array}\\right)"
-      )
-    ).toEqual(true)
+    Expect.value(Brackets.isPaired("\\left(\\begin{array}{cc} \\frac{1}{3} & x\\\\ \\mathrm{e}^{x} &... x^2 \\end{array}\\right)")).toEqual(true)
   }
 }

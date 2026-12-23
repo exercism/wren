@@ -1,0 +1,11 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var start = {{ case.input.start | wren }}
+    var prisms = {{ case.input.prisms | wren_rows }}
+    var expected = {{ case.expected.sequence | wren }}
+    Expect.value(Prism.findSequence(prisms, start)).toEqual(expected)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

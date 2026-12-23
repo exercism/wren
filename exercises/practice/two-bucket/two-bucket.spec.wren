@@ -1,5 +1,5 @@
-import "wren-testie/testie" for Testie, Expect
 import "./two-bucket" for TwoBucket, TwoBucketError
+import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Two Bucket") { |do, skip|
   do.test("Measure using bucket one of size 3 and bucket two of size 5 - start with bucket one") {

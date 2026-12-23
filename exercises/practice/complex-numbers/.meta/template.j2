@@ -1,0 +1,36 @@
+{% import "macros.j2" as m with context %}
+{# Canonical data writes some numbers as formulas. #}
+{% set formulas = {"pi": "Num.pi", "e": "1.exp", "ln(2)": "2.log", "ln(2)/2": "2.log / 2", "pi/4": "Num.pi / 4"} %}
+{% set getters = {"real": "real", "imaginary": "imag", "abs": "abs", "conjugate": "conj"} %}
+{% set operators = {"add": "+", "sub": "-", "mul": "*", "div": "/"} %}
+
+{% macro number(x) %}{{ formulas[x] if x is string else x | wren }}{% endmacro %}
+
+{# A canonical operand: [real, imaginary], or a plain number. #}
+{% macro complex(z) %}
+{% if z is number %}{{ z | wren }}{% else %}ComplexNumber.new({{ number(z[0]) }}, {{ number(z[1]) }}){% endif %}
+{% endmacro %}
+
+class Math {
+  static approxEqual(actual, expected) {
+    var epsilon = 1e-6
+    return (actual - expected).abs < epsilon
+  }
+}
+
+{{ m.begin(imports="ComplexNumber", title="Complex Numbers") }}
+{% for case in cases %}
+{% set input = case.input %}
+{% if case.property == "exp" %}
+{% call m.test(case) %}
+    var c = {{ complex(input.z) }}.exp
+    Expect.value(Math.approxEqual(c.real, {{ number(case.expected[0]) }})).toBe(true)
+    Expect.value(Math.approxEqual(c.imag, {{ number(case.expected[1]) }})).toBe(true)
+{% endcall %}
+{% elif case.property in operators %}
+{{ m.expect(case, complex(input.z1) ~ " " ~ operators[case.property] ~ " " ~ complex(input.z2), complex(case.expected)) }}
+{% else %}
+{{ m.expect(case, complex(input.z) ~ "." ~ getters[case.property], complex(case.expected)) }}
+{% endif %}
+{% endfor %}
+{{ m.end() }}

@@ -1,115 +1,88 @@
-import "wren-testie/testie" for Testie, Expect
 import "./triangle" for Triangle
+import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Triangle") { |do, skip|
-  do.describe("equilateral triangle") {
-    do.test("all sides are equal") {
-      var triangle = Triangle.new(2, 2, 2)
-      Expect.value(triangle.isEquilateral).toBe(true)
-    }
-
-    skip.test("any side is unequal") {
-      var triangle = Triangle.new(2, 3, 2)
-      Expect.value(triangle.isEquilateral).toBe(false)
-    }
-
-    skip.test("no sides are equal") {
-      var triangle = Triangle.new(5, 4, 6)
-      Expect.value(triangle.isEquilateral).toBe(false)
-    }
-
-    skip.test("all zero sides is not a triangle") {
-      var triangle = Triangle.new(0, 0, 0)
-      Expect.value(triangle.isEquilateral).toBe(false)
-    }
-
-    skip.test("sides may be floats") {
-      var triangle = Triangle.new(0.5, 0.5, 0.5)
-      Expect.value(triangle.isEquilateral).toBe(true)
-    }
+  do.test("equilateral triangle -> all sides are equal") {
+    Expect.value(Triangle.new(2, 2, 2).isEquilateral).toEqual(true)
   }
 
-  do.describe("isosceles triangle") {
-    skip.test("last two sides are equal") {
-      var triangle = Triangle.new(3, 4, 4)
-      Expect.value(triangle.isIsosceles).toBe(true)
-    }
-
-    skip.test("first two sides are equal") {
-      var triangle = Triangle.new(4, 4, 3)
-      Expect.value(triangle.isIsosceles).toBe(true)
-    }
-
-    skip.test("first and last sides are equal") {
-      var triangle = Triangle.new(4, 3, 4)
-      Expect.value(triangle.isIsosceles).toBe(true)
-    }
-
-    skip.test("equilateral triangles are also isosceles") {
-      var triangle = Triangle.new(4, 4, 4)
-      Expect.value(triangle.isIsosceles).toBe(true)
-    }
-
-    skip.test("no sides are equal") {
-      var triangle = Triangle.new(2, 3, 4)
-      Expect.value(triangle.isIsosceles).toBe(false)
-    }
-
-    skip.test("first triangle inequality violation") {
-      var triangle = Triangle.new(1, 1, 3)
-      Expect.value(triangle.isIsosceles).toBe(false)
-    }
-
-    skip.test("second triangle inequality violation") {
-      var triangle = Triangle.new(1, 3, 1)
-      Expect.value(triangle.isIsosceles).toBe(false)
-    }
-
-    skip.test("third triangle inequality violation") {
-      var triangle = Triangle.new(3, 1, 1)
-      Expect.value(triangle.isIsosceles).toBe(false)
-    }
-
-    skip.test("sides may be floats") {
-      var triangle = Triangle.new(0.5, 0.4, 0.5)
-      Expect.value(triangle.isIsosceles).toBe(true)
-    }
+  skip.test("equilateral triangle -> any side is unequal") {
+    Expect.value(Triangle.new(2, 3, 2).isEquilateral).toEqual(false)
   }
 
-  do.describe("scalene triangle") {
-    skip.test("no sides are equal") {
-      var triangle = Triangle.new(5, 4, 6)
-      Expect.value(triangle.isScalene).toBe(true)
-    }
+  skip.test("equilateral triangle -> no sides are equal") {
+    Expect.value(Triangle.new(5, 4, 6).isEquilateral).toEqual(false)
+  }
 
-    skip.test("all sides are equal") {
-      var triangle = Triangle.new(4, 4, 4)
-      Expect.value(triangle.isScalene).toBe(false)
-    }
+  skip.test("equilateral triangle -> all zero sides is not a triangle") {
+    Expect.value(Triangle.new(0, 0, 0).isEquilateral).toEqual(false)
+  }
 
-    skip.test("first and second sides are equal") {
-      var triangle = Triangle.new(4, 4, 3)
-      Expect.value(triangle.isScalene).toBe(false)
-    }
+  skip.test("equilateral triangle -> sides may be floats") {
+    Expect.value(Triangle.new(0.5, 0.5, 0.5).isEquilateral).toEqual(true)
+  }
 
-    skip.test("first and third sides are equal") {
-      var triangle = Triangle.new(3, 4, 3)
-      Expect.value(triangle.isScalene).toBe(false)
-    }
+  skip.test("isosceles triangle -> last two sides are equal") {
+    Expect.value(Triangle.new(3, 4, 4).isIsosceles).toEqual(true)
+  }
 
-    skip.test("second and third sides are equal") {
-      var triangle = Triangle.new(4, 3, 3)
-      Expect.value(triangle.isScalene).toBe(false)
-    }
+  skip.test("isosceles triangle -> first two sides are equal") {
+    Expect.value(Triangle.new(4, 4, 3).isIsosceles).toEqual(true)
+  }
 
-    skip.test("may not violate triangle inequality") {
-      var triangle = Triangle.new(7, 3, 2)
-      Expect.value(triangle.isScalene).toBe(false)
-    }
+  skip.test("isosceles triangle -> first and last sides are equal") {
+    Expect.value(Triangle.new(4, 3, 4).isIsosceles).toEqual(true)
+  }
 
-    skip.test("sides may be floats") {
-      var triangle = Triangle.new(0.5, 0.4, 0.6)
-      Expect.value(triangle.isScalene).toBe(true)
-    }
+  skip.test("isosceles triangle -> equilateral triangles are also isosceles") {
+    Expect.value(Triangle.new(4, 4, 4).isIsosceles).toEqual(true)
+  }
+
+  skip.test("isosceles triangle -> no sides are equal") {
+    Expect.value(Triangle.new(2, 3, 4).isIsosceles).toEqual(false)
+  }
+
+  skip.test("isosceles triangle -> first triangle inequality violation") {
+    Expect.value(Triangle.new(1, 1, 3).isIsosceles).toEqual(false)
+  }
+
+  skip.test("isosceles triangle -> second triangle inequality violation") {
+    Expect.value(Triangle.new(1, 3, 1).isIsosceles).toEqual(false)
+  }
+
+  skip.test("isosceles triangle -> third triangle inequality violation") {
+    Expect.value(Triangle.new(3, 1, 1).isIsosceles).toEqual(false)
+  }
+
+  skip.test("isosceles triangle -> sides may be floats") {
+    Expect.value(Triangle.new(0.5, 0.4, 0.5).isIsosceles).toEqual(true)
+  }
+
+  skip.test("scalene triangle -> no sides are equal") {
+    Expect.value(Triangle.new(5, 4, 6).isScalene).toEqual(true)
+  }
+
+  skip.test("scalene triangle -> all sides are equal") {
+    Expect.value(Triangle.new(4, 4, 4).isScalene).toEqual(false)
+  }
+
+  skip.test("scalene triangle -> first and second sides are equal") {
+    Expect.value(Triangle.new(4, 4, 3).isScalene).toEqual(false)
+  }
+
+  skip.test("scalene triangle -> first and third sides are equal") {
+    Expect.value(Triangle.new(3, 4, 3).isScalene).toEqual(false)
+  }
+
+  skip.test("scalene triangle -> second and third sides are equal") {
+    Expect.value(Triangle.new(4, 3, 3).isScalene).toEqual(false)
+  }
+
+  skip.test("scalene triangle -> may not violate triangle inequality") {
+    Expect.value(Triangle.new(7, 3, 2).isScalene).toEqual(false)
+  }
+
+  skip.test("scalene triangle -> sides may be floats") {
+    Expect.value(Triangle.new(0.5, 0.4, 0.6).isScalene).toEqual(true)
   }
 }

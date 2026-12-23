@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Atbash") }}
+{% for case in cases %}
+{{ m.expect(case, "Atbash." ~ case.property ~ "(" ~ case.input.phrase | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

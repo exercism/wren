@@ -1,344 +1,369 @@
-import "wren-testie/testie" for Testie, Expect
 import "./forth" for Forth
-
-var FORTH = null
+import "wren-testie/testie" for Testie, Expect
 
 Testie.test("Forth") { |do, skip|
-  do.beforeEach {
-    FORTH = Forth.new()
+  do.test("parsing and numbers -> numbers just get pushed onto the stack") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 3 4 5")
+    Expect.value(forth.stack).toEqual([1, 2, 3, 4, 5])
   }
 
-  do.describe("parsing and numbers") {
-    do.test("numbers just get pushed onto the stack") {
-      FORTH.evaluate("1 2 3 4 5")
-      Expect.value(FORTH.stack).toEqual([1, 2, 3, 4, 5])
-    }
-
-    skip.test("pushes negative numbers onto the stack") {
-      FORTH.evaluate("-1 -2 -3 -4 -5")
-      Expect.value(FORTH.stack).toEqual([-1, -2, -3, -4, -5])
-    }
+  skip.test("parsing and numbers -> pushes negative numbers onto the stack") {
+    var forth = Forth.new()
+    forth.evaluate("-1 -2 -3 -4 -5")
+    Expect.value(forth.stack).toEqual([-1, -2, -3, -4, -5])
   }
 
-  do.describe("addition") {
-    skip.test("can add two numbers") {
-      FORTH.evaluate("1 2 +")
-      Expect.value(FORTH.stack).toEqual([3])
-    }
-
-    skip.test("errors if there is nothing on the stack") {
-      Expect.that {
-        FORTH.evaluate("+")
-      }.abortsWith("Stack empty")
-    }
-
-    skip.test("errors if there is only one value on the stack") {
-      Expect.that {
-        FORTH.evaluate("1 +")
-      }.abortsWith("Stack empty")
-    }
-
-    skip.test("more than two values on the stack") {
-      FORTH.evaluate("1 2 3 +")
-      Expect.value(FORTH.stack).toEqual([1, 5])
-    }
+  skip.test("addition -> can add two numbers") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 +")
+    Expect.value(forth.stack).toEqual([3])
   }
 
-  do.describe("subtraction") {
-    skip.test("can subtract two numbers") {
-      FORTH.evaluate("3 4 -")
-      Expect.value(FORTH.stack).toEqual([-1])
-    }
-
-    skip.test("errors if there is nothing on the stack") {
-      Expect.that {
-        FORTH.evaluate("-")
-      }.abortsWith("Stack empty")
-    }
-
-    skip.test("errors if there is only one value on the stack") {
-      Expect.that {
-        FORTH.evaluate("1 -")
-      }.abortsWith("Stack empty")
-    }
-
-    skip.test("more than two values on the stack") {
-      FORTH.evaluate("1 12 3 -")
-      Expect.value(FORTH.stack).toEqual([1, 9])
-    }
+  skip.test("addition -> errors if there is nothing on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("+")
+    }.abortsWith("Stack empty")
   }
 
-  do.describe("multiplication") {
-    skip.test("can multiply two numbers") {
-      FORTH.evaluate("2 4 *")
-      Expect.value(FORTH.stack).toEqual([8])
-    }
-
-    skip.test("errors if there is nothing on the stack") {
-      Expect.that {
-        FORTH.evaluate("*")
-      }.abortsWith("Stack empty")
-    }
-
-    skip.test("errors if there is only one value on the stack") {
-      Expect.that {
-        FORTH.evaluate("1 *")
-      }.abortsWith("Stack empty")
-    }
-
-    skip.test("more than two values on the stack") {
-      FORTH.evaluate("1 2 3 *")
-      Expect.value(FORTH.stack).toEqual([1, 6])
-    }
+  skip.test("addition -> errors if there is only one value on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("1 +")
+    }.abortsWith("Stack empty")
   }
 
-  do.describe("division") {
-    skip.test("can divide two numbers") {
-      FORTH.evaluate("12 3 /")
-      Expect.value(FORTH.stack).toEqual([4])
-    }
-
-    skip.test("performs integer division") {
-      FORTH.evaluate("8 3 /")
-      Expect.value(FORTH.stack).toEqual([2])
-    }
-
-    skip.test("errors if dividing by zero") {
-      Expect.that {
-        FORTH.evaluate("4 0 /")
-      }.abortsWith("Division by zero")
-    }
-
-    skip.test("errors if there is nothing on the stack") {
-      Expect.that {
-        FORTH.evaluate("/")
-      }.abortsWith("Stack empty")
-    }
-
-    skip.test("errors if there is only one value on the stack") {
-      Expect.that {
-        FORTH.evaluate("1 /")
-      }.abortsWith("Stack empty")
-    }
-  
-    skip.test("more than two values on the stack") {
-      FORTH.evaluate("1 12 3 /")
-      Expect.value(FORTH.stack).toEqual([1, 4])
-    }
-}
-
-  do.describe("combined arithmetic") {
-    skip.test("addition and subtraction") {
-      FORTH.evaluate("1 2 + 4 -")
-      Expect.value(FORTH.stack).toEqual([-1])
-    }
-
-    skip.test("multiplication and division") {
-      FORTH.evaluate("2 4 * 3 /")
-      Expect.value(FORTH.stack).toEqual([2])
-    }
-
-    skip.test("multiplication and addition") {
-      FORTH.evaluate("1 3 4 * +")
-      Expect.value(FORTH.stack).toEqual([13])
-    }
-
-    skip.test("addition and multiplication ") {
-      FORTH.evaluate("1 3 4 + *")
-      Expect.value(FORTH.stack).toEqual([7])
-    }
+  skip.test("addition -> more than two values on the stack") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 3 +")
+    Expect.value(forth.stack).toEqual([1, 5])
   }
 
-  do.describe("dup") {
-    skip.test("copies a value on the stack") {
-      FORTH.evaluate("1 dup")
-      Expect.value(FORTH.stack).toEqual([1, 1])
-    }
-
-    skip.test("copies the top value on the stack") {
-      FORTH.evaluate("1 2 dup")
-      Expect.value(FORTH.stack).toEqual([1, 2, 2])
-    }
-
-    skip.test("errors if there is nothing on the stack") {
-      Expect.that {
-        FORTH.evaluate("dup")
-      }.abortsWith("Stack empty")
-    }
+  skip.test("subtraction -> can subtract two numbers") {
+    var forth = Forth.new()
+    forth.evaluate("3 4 -")
+    Expect.value(forth.stack).toEqual([-1])
   }
 
-  do.describe("drop") {
-    skip.test("removes the top value on the stack if it is the only one") {
-      FORTH.evaluate("1 drop")
-      Expect.value(FORTH.stack).toEqual([])
-    }
-
-    skip.test("removes the top value on the stack if it is not the only one") {
-      FORTH.evaluate("1 2 drop")
-      Expect.value(FORTH.stack).toEqual([1])
-    }
-
-    skip.test("errors if there is nothing on the stack") {
-      Expect.that {
-        FORTH.evaluate("drop")
-      }.abortsWith("Stack empty")
-    }
+  skip.test("subtraction -> errors if there is nothing on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("-")
+    }.abortsWith("Stack empty")
   }
 
-  do.describe("swap") {
-    skip.test("swaps the top two values on the stack if they are the only ones") {
-      FORTH.evaluate("1 2 swap")
-      Expect.value(FORTH.stack).toEqual([2, 1])
-    }
-
-    skip.test("swaps the top two values on the stack if they are not the only ones") {
-      FORTH.evaluate("1 2 3 swap")
-      Expect.value(FORTH.stack).toEqual([1, 3, 2])
-    }
-
-    skip.test("errors if there is nothing on the stack") {
-      Expect.that {
-        FORTH.evaluate("swap")
-      }.abortsWith("Stack empty")
-    }
-
-    skip.test("errors if there is only one value on the stack") {
-      Expect.that {
-        FORTH.evaluate("1 swap")
-      }.abortsWith("Stack empty")
-    }
+  skip.test("subtraction -> errors if there is only one value on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("1 -")
+    }.abortsWith("Stack empty")
   }
 
-  do.describe("over") {
-    skip.test("copies the second element if there are only two") {
-      FORTH.evaluate("1 2 over")
-      Expect.value(FORTH.stack).toEqual([1, 2, 1])
-    }
-
-    skip.test("copies the second element if there are more than two") {
-      FORTH.evaluate("1 2 3 over")
-      Expect.value(FORTH.stack).toEqual([1, 2, 3, 2])
-    }
-
-    skip.test("errors if there is nothing on the stack") {
-      Expect.that {
-        FORTH.evaluate("over")
-      }.abortsWith("Stack empty")
-    }
-
-    skip.test("errors if there is only one value on the stack") {
-      Expect.that {
-        FORTH.evaluate("1 over")
-      }.abortsWith("Stack empty")
-    }
+  skip.test("subtraction -> more than two values on the stack") {
+    var forth = Forth.new()
+    forth.evaluate("1 12 3 -")
+    Expect.value(forth.stack).toEqual([1, 9])
   }
 
-  do.describe("user-defined words") {
-    skip.test("can consist of built-in words") {
-      FORTH.evaluate(": dup-twice dup dup ;")
-      FORTH.evaluate("1 dup-twice")
-      Expect.value(FORTH.stack).toEqual([1, 1, 1])
-    }
-
-    skip.test("execute in the right order") {
-      FORTH.evaluate(": countup 1 2 3 ;")
-      FORTH.evaluate("countup")
-      Expect.value(FORTH.stack).toEqual([1, 2, 3])
-    }
-
-    skip.test("can override other user-defined words") {
-      FORTH.evaluate(": foo dup ;")
-      FORTH.evaluate(": foo dup dup ;")
-      FORTH.evaluate("1 foo")
-      Expect.value(FORTH.stack).toEqual([1, 1, 1])
-    }
-
-    skip.test("can override built-in words") {
-      FORTH.evaluate(": swap dup ;")
-      FORTH.evaluate("1 swap")
-      Expect.value(FORTH.stack).toEqual([1, 1])
-    }
-
-    skip.test("can override built-in operators") {
-      FORTH.evaluate(": + * ;")
-      FORTH.evaluate("3 4 +")
-      Expect.value(FORTH.stack).toEqual([12])
-    }
-
-    skip.test("can use different words with the same name") {
-      FORTH.evaluate(": foo 5 ;")
-      FORTH.evaluate(": bar foo ;")
-      FORTH.evaluate(": foo 6 ;")
-      FORTH.evaluate("bar foo")
-      Expect.value(FORTH.stack).toEqual([5, 6])
-    }
-
-    skip.test("can define word that uses word with the same name") {
-      FORTH.evaluate(": foo 10 ;")
-      FORTH.evaluate(": foo foo 1 + ;")
-      FORTH.evaluate("foo")
-      Expect.value(FORTH.stack).toEqual([11])
-    }
-
-    skip.test("cannot redefine numbers") {
-      Expect.that {
-        FORTH.evaluate(": 1 2 ;")
-      }.abortsWith("Invalid definition")
-    }
-    skip.test("cannot redefine negative numbers") {
-      Expect.that {
-        FORTH.evaluate(": -1 2 ;")
-      }.abortsWith("Invalid definition")
-    }
-
-    skip.test("errors if executing a non-existent word") {
-      Expect.that {
-        FORTH.evaluate("foo")
-      }.abortsWith("Unknown command")
-    }
-
-    skip.test("only defines locally") {
-      var first = Forth.new()
-      var second = Forth.new()
-      first.evaluate(": + - ;")
-      first.evaluate("1 1 +")
-      second.evaluate("1 1 +")
-      Expect.value(first.stack).toEqual([0])
-      Expect.value(second.stack).toEqual([2])
-    }
+  skip.test("multiplication -> can multiply two numbers") {
+    var forth = Forth.new()
+    forth.evaluate("2 4 *")
+    Expect.value(forth.stack).toEqual([8])
   }
 
-  do.describe("case-insensitivity") {
-    skip.test("DUP is case-insensitive") {
-      FORTH.evaluate("1 DUP Dup dup")
-      Expect.value(FORTH.stack).toEqual([1, 1, 1, 1])
-    }
+  skip.test("multiplication -> errors if there is nothing on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("*")
+    }.abortsWith("Stack empty")
+  }
 
-    skip.test("DROP is case-insensitive") {
-      FORTH.evaluate("1 2 3 4 DROP Drop drop")
-      Expect.value(FORTH.stack).toEqual([1])
-    }
+  skip.test("multiplication -> errors if there is only one value on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("1 *")
+    }.abortsWith("Stack empty")
+  }
 
-    skip.test("SWAP is case-insensitive") {
-      FORTH.evaluate("1 2 SWAP 3 Swap 4 swap")
-      Expect.value(FORTH.stack).toEqual([2, 3, 4, 1])
-    }
+  skip.test("multiplication -> more than two values on the stack") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 3 *")
+    Expect.value(forth.stack).toEqual([1, 6])
+  }
 
-    skip.test("OVER is case-insensitive") {
-      FORTH.evaluate("1 2 OVER Over over")
-      Expect.value(FORTH.stack).toEqual([1, 2, 1, 2, 1])
-    }
+  skip.test("division -> can divide two numbers") {
+    var forth = Forth.new()
+    forth.evaluate("12 3 /")
+    Expect.value(forth.stack).toEqual([4])
+  }
 
-    skip.test("user-defined words are case-insensitive") {
-      FORTH.evaluate(": foo dup ;")
-      FORTH.evaluate("1 FOO Foo foo")
-      Expect.value(FORTH.stack).toEqual([1, 1, 1, 1])
-    }
+  skip.test("division -> performs integer division") {
+    var forth = Forth.new()
+    forth.evaluate("8 3 /")
+    Expect.value(forth.stack).toEqual([2])
+  }
 
-    skip.test("definitions are case-insensitive") {
-      FORTH.evaluate(": SWAP DUP Dup dup ;")
-      FORTH.evaluate("1 swap")
-      Expect.value(FORTH.stack).toEqual([1, 1, 1, 1])
-    }
+  skip.test("division -> errors if dividing by zero") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("4 0 /")
+    }.abortsWith("Division by zero")
+  }
+
+  skip.test("division -> errors if there is nothing on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("/")
+    }.abortsWith("Stack empty")
+  }
+
+  skip.test("division -> errors if there is only one value on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("1 /")
+    }.abortsWith("Stack empty")
+  }
+
+  skip.test("division -> more than two values on the stack") {
+    var forth = Forth.new()
+    forth.evaluate("1 12 3 /")
+    Expect.value(forth.stack).toEqual([1, 4])
+  }
+
+  skip.test("combined arithmetic -> addition and subtraction") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 + 4 -")
+    Expect.value(forth.stack).toEqual([-1])
+  }
+
+  skip.test("combined arithmetic -> multiplication and division") {
+    var forth = Forth.new()
+    forth.evaluate("2 4 * 3 /")
+    Expect.value(forth.stack).toEqual([2])
+  }
+
+  skip.test("combined arithmetic -> multiplication and addition") {
+    var forth = Forth.new()
+    forth.evaluate("1 3 4 * +")
+    Expect.value(forth.stack).toEqual([13])
+  }
+
+  skip.test("combined arithmetic -> addition and multiplication") {
+    var forth = Forth.new()
+    forth.evaluate("1 3 4 + *")
+    Expect.value(forth.stack).toEqual([7])
+  }
+
+  skip.test("dup -> copies a value on the stack") {
+    var forth = Forth.new()
+    forth.evaluate("1 dup")
+    Expect.value(forth.stack).toEqual([1, 1])
+  }
+
+  skip.test("dup -> copies the top value on the stack") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 dup")
+    Expect.value(forth.stack).toEqual([1, 2, 2])
+  }
+
+  skip.test("dup -> errors if there is nothing on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("dup")
+    }.abortsWith("Stack empty")
+  }
+
+  skip.test("drop -> removes the top value on the stack if it is the only one") {
+    var forth = Forth.new()
+    forth.evaluate("1 drop")
+    Expect.value(forth.stack).toEqual([])
+  }
+
+  skip.test("drop -> removes the top value on the stack if it is not the only one") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 drop")
+    Expect.value(forth.stack).toEqual([1])
+  }
+
+  skip.test("drop -> errors if there is nothing on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("drop")
+    }.abortsWith("Stack empty")
+  }
+
+  skip.test("swap -> swaps the top two values on the stack if they are the only ones") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 swap")
+    Expect.value(forth.stack).toEqual([2, 1])
+  }
+
+  skip.test("swap -> swaps the top two values on the stack if they are not the only ones") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 3 swap")
+    Expect.value(forth.stack).toEqual([1, 3, 2])
+  }
+
+  skip.test("swap -> errors if there is nothing on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("swap")
+    }.abortsWith("Stack empty")
+  }
+
+  skip.test("swap -> errors if there is only one value on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("1 swap")
+    }.abortsWith("Stack empty")
+  }
+
+  skip.test("over -> copies the second element if there are only two") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 over")
+    Expect.value(forth.stack).toEqual([1, 2, 1])
+  }
+
+  skip.test("over -> copies the second element if there are more than two") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 3 over")
+    Expect.value(forth.stack).toEqual([1, 2, 3, 2])
+  }
+
+  skip.test("over -> errors if there is nothing on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("over")
+    }.abortsWith("Stack empty")
+  }
+
+  skip.test("over -> errors if there is only one value on the stack") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("1 over")
+    }.abortsWith("Stack empty")
+  }
+
+  skip.test("user-defined words -> can consist of built-in words") {
+    var forth = Forth.new()
+    forth.evaluate(": dup-twice dup dup ;")
+    forth.evaluate("1 dup-twice")
+    Expect.value(forth.stack).toEqual([1, 1, 1])
+  }
+
+  skip.test("user-defined words -> execute in the right order") {
+    var forth = Forth.new()
+    forth.evaluate(": countup 1 2 3 ;")
+    forth.evaluate("countup")
+    Expect.value(forth.stack).toEqual([1, 2, 3])
+  }
+
+  skip.test("user-defined words -> can override other user-defined words") {
+    var forth = Forth.new()
+    forth.evaluate(": foo dup ;")
+    forth.evaluate(": foo dup dup ;")
+    forth.evaluate("1 foo")
+    Expect.value(forth.stack).toEqual([1, 1, 1])
+  }
+
+  skip.test("user-defined words -> can override built-in words") {
+    var forth = Forth.new()
+    forth.evaluate(": swap dup ;")
+    forth.evaluate("1 swap")
+    Expect.value(forth.stack).toEqual([1, 1])
+  }
+
+  skip.test("user-defined words -> can override built-in operators") {
+    var forth = Forth.new()
+    forth.evaluate(": + * ;")
+    forth.evaluate("3 4 +")
+    Expect.value(forth.stack).toEqual([12])
+  }
+
+  skip.test("user-defined words -> can use different words with the same name") {
+    var forth = Forth.new()
+    forth.evaluate(": foo 5 ;")
+    forth.evaluate(": bar foo ;")
+    forth.evaluate(": foo 6 ;")
+    forth.evaluate("bar foo")
+    Expect.value(forth.stack).toEqual([5, 6])
+  }
+
+  skip.test("user-defined words -> can define word that uses word with the same name") {
+    var forth = Forth.new()
+    forth.evaluate(": foo 10 ;")
+    forth.evaluate(": foo foo 1 + ;")
+    forth.evaluate("foo")
+    Expect.value(forth.stack).toEqual([11])
+  }
+
+  skip.test("user-defined words -> cannot redefine non-negative numbers") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate(": 1 2 ;")
+    }.abortsWith("Invalid definition")
+  }
+
+  skip.test("user-defined words -> cannot redefine negative numbers") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate(": -1 2 ;")
+    }.abortsWith("Invalid definition")
+  }
+
+  skip.test("user-defined words -> errors if executing a non-existent word") {
+    var forth = Forth.new()
+    Expect.that {
+      forth.evaluate("foo")
+    }.abortsWith("Unknown command")
+  }
+
+  skip.test("user-defined words -> only defines locally") {
+    var first = Forth.new()
+    var second = Forth.new()
+    first.evaluate(": + - ;")
+    first.evaluate("1 1 +")
+    second.evaluate("1 1 +")
+    Expect.value(first.stack).toEqual([0])
+    Expect.value(second.stack).toEqual([2])
+  }
+
+  skip.test("case-insensitivity -> DUP is case-insensitive") {
+    var forth = Forth.new()
+    forth.evaluate("1 DUP Dup dup")
+    Expect.value(forth.stack).toEqual([1, 1, 1, 1])
+  }
+
+  skip.test("case-insensitivity -> DROP is case-insensitive") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 3 4 DROP Drop drop")
+    Expect.value(forth.stack).toEqual([1])
+  }
+
+  skip.test("case-insensitivity -> SWAP is case-insensitive") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 SWAP 3 Swap 4 swap")
+    Expect.value(forth.stack).toEqual([2, 3, 4, 1])
+  }
+
+  skip.test("case-insensitivity -> OVER is case-insensitive") {
+    var forth = Forth.new()
+    forth.evaluate("1 2 OVER Over over")
+    Expect.value(forth.stack).toEqual([1, 2, 1, 2, 1])
+  }
+
+  skip.test("case-insensitivity -> user-defined words are case-insensitive") {
+    var forth = Forth.new()
+    forth.evaluate(": foo dup ;")
+    forth.evaluate("1 FOO Foo foo")
+    Expect.value(forth.stack).toEqual([1, 1, 1, 1])
+  }
+
+  skip.test("case-insensitivity -> definitions are case-insensitive") {
+    var forth = Forth.new()
+    forth.evaluate(": SWAP DUP Dup dup ;")
+    forth.evaluate("1 swap")
+    Expect.value(forth.stack).toEqual([1, 1, 1, 1])
   }
 }

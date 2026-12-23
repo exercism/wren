@@ -1,0 +1,10 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="Resistor, COLORS", title="Resistor Color") }}
+{% for case in cases %}
+{% if case.property == "colorCode" %}
+{{ m.expect(case, "Resistor.colorCode(" ~ case.input.color | wren ~ ")") }}
+{% else %}
+{{ m.expect(case, "COLORS") }}
+{% endif %}
+{% endfor %}
+{{ m.end() }}

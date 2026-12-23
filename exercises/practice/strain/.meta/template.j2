@@ -1,0 +1,19 @@
+{% import "macros.j2" as m with context %}
+{# The canonical predicates, as the body of a Wren block taking x. #}
+{% set predicates = {
+  "fn(x) -> true": "true",
+  "fn(x) -> false": "false",
+  "fn(x) -> x % 2 == 1": "x % 2 == 1",
+  "fn(x) -> x % 2 == 0": "x % 2 == 0",
+  "fn(x) -> starts_with(x, 'z')": 'x.startsWith("z")',
+  "fn(x) -> contains(x, 5)": "x.contains(5)",
+} %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var list = {{ case.input.list | wren }}
+    var actual = Strain.{{ case.property }}(list) { |x| {{ predicates[case.input.predicate] }} }
+    Expect.value(actual).toEqual({{ case.expected | wren }})
+{% endcall %}
+{% endfor %}
+{{ m.end() }}
