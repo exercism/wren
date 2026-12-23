@@ -10,7 +10,8 @@ Firstly, thanks for helping to improve the track.
 
 - Use the `bin/create-exercise` script to bootstrap the new exercise.
 
-- Edit the exercise's spec file: the canonical tests have been put there for reference.
+- Edit the exercise's test template, `.meta/template.j2`, then run `bin/generate-tests $exercise_slug` to write the spec file from the canonical tests.
+    - The template and the generator are described in [`generator/README.md`][generator].
     - If any of the canonical tests don't apply for wren, update the [`.meta/tests.toml`][tests-toml] file to exclude them
 
 - Create the `.meta/proof.ci.wren` solution file that proves the exercise can be solved.
@@ -61,6 +62,7 @@ Please [use the forum][forum] to start about a conversation about how you wish t
 [building]: https://exercism.org/docs/building
 [add-practice]: https://exercism.org/docs/building/tracks/practice-exercises/add
 [config]: https://exercism.org/docs/building/tracks/practice-exercises/add
+[generator]: generator/README.md
 [tests-toml]: https://exercism.org/docs/building/tracks/practice-exercises#h-file-meta-tests-toml
 [instr-append]: https://exercism.org/docs/building/tracks/practice-exercises#h-file-docs-instructions-append-md
 [forum]: https://forum.exercism.org/c/programming/wren/123

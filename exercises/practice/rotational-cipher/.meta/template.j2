@@ -1,0 +1,10 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var phrase = {{ case.input.text | wren }}
+    var expect = {{ case.expected | wren }}
+    Expect.value(RotationalCipher.rotate(phrase, {{ case.input.shiftKey }})).toEqual(expect)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

@@ -23,7 +23,7 @@ Testie.test("PiecingItTogether") { |do, skip|
     Expect.value(received).toEqual(expected)
   }
 
-  skip.test("1500 pieces landscape puzzle with 30 rows and 1.6 aspect ratio") {
+  skip.test("1500 pieces landscape puzzle with 30 rows and 5:3 aspect ratio") {
     var partial = {"rows": 30, "aspectRatio": 1.6666666666666667}
     var expected = {"pieces": 1500, "border": 156, "inside": 1344, "rows": 30, "columns": 50, "aspectRatio": 1.6666666666666667, "format": "landscape"}
     var received = PiecingItTogether.jigsawData(partial)

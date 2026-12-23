@@ -1,0 +1,9 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var expected = {{ case.expected | wren_rows }}
+    Expect.value(House.recite({{ case.input.startVerse }}, {{ case.input.endVerse }})).toEqual(expected)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

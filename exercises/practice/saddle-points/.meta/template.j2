@@ -1,0 +1,11 @@
+{% import "macros.j2" as m with context %}
+{# Expected points are sorted by row, then column, as the solution returns them. #}
+{{ m.begin(imports="Matrix", title="SaddlePoints") }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var matrix = Matrix.new({{ case.input.matrix | wren_rows }})
+    var expected = {{ case.expected | sort(attribute="row,column") | wren_rows }}
+    Expect.value(matrix.saddlePoints()).toEqual(expected)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

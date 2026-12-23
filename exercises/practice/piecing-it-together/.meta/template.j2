@@ -1,0 +1,15 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var partial = {{ case.input | wren }}
+{% if case is error %}
+{{ m.aborts(case, "PiecingItTogether.jigsawData(partial)") }}
+{% else %}
+    var expected = {{ case.expected | wren }}
+    var received = PiecingItTogether.jigsawData(partial)
+    Expect.value(received).toEqual(expected)
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

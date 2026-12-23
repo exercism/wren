@@ -1,0 +1,63 @@
+{#
+  Shared macros for exercise templates. Import them at the top of a
+  .meta/template.j2 with:
+
+      {% import "macros.j2" as m with context %}
+
+  Every test is emitted as `skip.test`; the generator turns the first one
+  into `do.test`. Blank lines are tidied afterwards, so spacing in a
+  template needn't be exact.
+#}
+
+{#
+  begin(imports=class_name, title=imports): the imports and the opening of
+  the suite. `imports` is what to import from the solution, e.g. "Matrix" or
+  "Clock, Time".
+#}
+{% macro begin(imports=none, title=none) %}
+import "./{{ slug }}" for {{ imports or class_name }}
+import "wren-testie/testie" for Testie, Expect
+
+Testie.test({{ (title or imports or class_name) | wren_str }}) { |do, skip|
+{% endmacro %}
+
+{% macro end() %}
+}
+{% endmacro %}
+
+{#
+  {% call m.test(case) %}...body...{% endcall %}: a test named after the
+  case's description, or `name`, with the body (written indented by four
+  spaces) inside it.
+#}
+{% macro test(case, name=none) %}
+  skip.test({{ (name or case.description) | wren_str }}) {
+{{ caller() }}
+  }
+
+{% endmacro %}
+
+{#
+  expect(case, actual, expected=case.expected | wren): a test that `actual`
+  equals `expected`; or, for an error case, that evaluating `actual` aborts
+  with the case's error message.
+#}
+{% macro expect(case, actual, expected=none, name=none) %}
+{% call test(case, name) %}
+{% if case is error %}
+{{ aborts(case, actual) }}
+{% else %}
+    Expect.value({{ actual }}).toEqual({{ case.expected | wren if expected is none else expected }})
+{% endif %}
+{% endcall %}
+{% endmacro %}
+
+{#
+  aborts(case, statement, error=case.error): the lines expecting
+  `statement` to abort with the error message, for use inside m.test.
+#}
+{% macro aborts(case, statement, error=none) %}
+    Expect.that {
+      {{ statement }}
+    }.abortsWith({{ (case.error if error is none else error) | wren_str }})
+{% endmacro %}

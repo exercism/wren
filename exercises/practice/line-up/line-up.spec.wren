@@ -92,7 +92,7 @@ Testie.test("LineUp") { |do, skip|
       "Nayra, you are the 62nd customer we serve today. Thank you!")
   }
 
-  skip.test("format non-exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12") {
+  skip.test("format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12") {
     Expect.value(LineUp.format("Ugo", 72)).toEqual(
       "Ugo, you are the 72nd customer we serve today. Thank you!")
   }
@@ -102,7 +102,7 @@ Testie.test("LineUp") { |do, skip|
       "Boris, you are the 91st customer we serve today. Thank you!")
   }
 
-  skip.test("format exceptional ordinal numeral 100") {
+  skip.test("format non-exceptional ordinal numeral 100") {
     Expect.value(LineUp.format("John", 100)).toEqual(
       "John, you are the 100th customer we serve today. Thank you!")
   }

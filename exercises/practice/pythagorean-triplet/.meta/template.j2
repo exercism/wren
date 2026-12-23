@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{{ m.expect(case, "PythagoreanTriplet.tripletsWithSum(" ~ case.input.n ~ ")", case.expected | wren_rows) }}
+{% endfor %}
+{{ m.end() }}

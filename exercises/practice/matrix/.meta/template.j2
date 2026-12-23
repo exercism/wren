@@ -1,0 +1,9 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var string = {{ case.input.string | wren }}
+    Expect.value(Matrix.{{ case.property }}(string, {{ case.input.index }})).toEqual({{ case.expected | wren }})
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

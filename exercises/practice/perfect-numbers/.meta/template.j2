@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(title="PerfectNumbers.classify()") }}
+{% for case in cases %}
+{{ m.expect(case, "PerfectNumbers.classify(" ~ case.input.number ~ ")") }}
+{% endfor %}
+{{ m.end() }}

@@ -1,0 +1,10 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var listOne = {{ case.input.listOne | wren }}
+    var listTwo = {{ case.input.listTwo | wren }}
+    Expect.value(Sublist.sublist(listOne, listTwo)).toEqual({{ case.expected | wren }})
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

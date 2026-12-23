@@ -1,0 +1,22 @@
+{% import "macros.j2" as m with context %}
+{% macro bytes(name, values) %}
+    var {{ name }} = [
+{% for value in values %}
+      {{ value }},
+{% endfor %}
+    ]
+{%- endmacro %}
+{{ m.begin() }}
+{% for case in cases %}
+{% set call = "IntergalacticTransmission." ~ case.property ~ "(message)" %}
+{% call m.test(case, name=case.full_description) %}
+{{ bytes("message", case.input.message) }}
+{% if case is error %}
+{{ m.aborts(case, call) }}
+{% else %}
+{{ bytes("expected", case.expected) }}
+    Expect.value({{ call }}).toEqual(expected)
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

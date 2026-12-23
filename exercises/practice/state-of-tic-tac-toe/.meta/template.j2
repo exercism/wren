@@ -1,0 +1,7 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% set board = case.input.board | wren_rows(6 if case is error else 4) %}
+{{ m.expect(case, "StateOfTicTacToe.gamestate(" ~ board ~ ")", name=case.full_description) }}
+{% endfor %}
+{{ m.end() }}

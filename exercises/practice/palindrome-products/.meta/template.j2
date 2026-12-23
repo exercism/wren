@@ -1,0 +1,15 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% set actual = "PalindromeProducts." ~ case.property ~ "(" ~ case.input.min | wren ~ ", " ~ case.input.max | wren ~ ")" %}
+{% call m.test(case) %}
+{% if case is error %}
+{{ m.aborts(case, actual) }}
+{% else %}
+    var result = {{ actual }}
+    Expect.value(result.value).toEqual({{ case.expected.value | wren }})
+    Expect.value(result.factors).toEqual({{ case.expected.factors | wren }})
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

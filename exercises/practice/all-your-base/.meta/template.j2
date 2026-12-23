@@ -1,0 +1,7 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(title="AllYourBase.rebase()") }}
+{% for case in cases %}
+{% set input = case.input %}
+{{ m.expect(case, "AllYourBase.rebase(" ~ input.inputBase | wren ~ ", " ~ input.digits | wren ~ ", " ~ input.outputBase | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

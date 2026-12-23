@@ -3,10 +3,8 @@ import "wren-testie/testie" for Testie, Expect
 
 Testie.test("GameOfLife") { |do, skip|
   do.test("empty matrix") {
-    var matrix = [
-    ]
-    var expected = [
-    ]
+    var matrix = []
+    var expected = []
     Expect.value(GameOfLife.tick(matrix)).toEqual(expected)
   }
 

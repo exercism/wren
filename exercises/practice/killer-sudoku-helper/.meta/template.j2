@@ -1,0 +1,8 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% set cage = case.input.cage %}
+{{ m.expect(case, "KillerSudokuHelper.combinations(" ~ cage.sum ~ ", " ~ cage.size ~ ", " ~ cage.exclude | wren ~ ")",
+            name=case.full_description) }}
+{% endfor %}
+{{ m.end() }}

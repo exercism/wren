@@ -1,0 +1,6 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{{ m.expect(case, "MicroBlog.truncate(" ~ case.input.phrase | wren ~ ")") }}
+{% endfor %}
+{{ m.end() }}

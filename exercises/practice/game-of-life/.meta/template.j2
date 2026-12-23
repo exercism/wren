@@ -1,0 +1,10 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var matrix = {{ case.input.matrix | wren_rows }}
+    var expected = {{ case.expected | wren_rows }}
+    Expect.value(GameOfLife.tick(matrix)).toEqual(expected)
+{% endcall %}
+{% endfor %}
+{{ m.end() }}
