@@ -1017,6 +1017,14 @@
         "difficulty": 8
       },
       {
+        "slug": "alphametics",
+        "name": "Alphametics",
+        "uuid": "6c0622a8-3155-453c-a048-6992f970b865",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 9
+      },
+      {
         "slug": "connect",
         "name": "Connect",
         "uuid": "976aa8f2-05dc-437f-88f1-2055feabf798",
