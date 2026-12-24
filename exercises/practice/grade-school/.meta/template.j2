@@ -1,0 +1,22 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin() }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var school = GradeSchool.new()
+{% if case.property == "add" %}
+{% for name, grade in case.input.students %}
+    Expect.value(school.add({{ name | wren }}, {{ grade }})).toEqual({{ case.expected[loop.index0] | wren }})
+{% endfor %}
+{% else %}
+{% if case.input.students %}
+    school.addAll({{ case.input.students | wren }})
+{% endif %}
+{% if case.property == "roster" %}
+    Expect.value(school.roster).toEqual({{ case.expected | wren }})
+{% else %}
+    Expect.value(school.grade({{ case.input.desiredGrade }})).toEqual({{ case.expected | wren }})
+{% endif %}
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

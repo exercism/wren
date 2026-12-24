@@ -1,0 +1,48 @@
+{% import "macros.j2" as m with context %}
+{# Create a robot, then place and instruct it as far as the input says. #}
+{% macro place(robot, input) %}
+{{ robot }}.place({{ {"direction": input.direction, "x": input.position.x, "y": input.position.y} | wren }})
+{%- endmacro %}
+
+{% macro evaluate(robot, input) %}
+{{ robot }}.evaluate({{ input.instructions | wren }})
+{%- endmacro %}
+
+{% macro run(robot, input) %}
+    var {{ robot }} = Robot.new()
+{% if input.direction is defined %}
+    {{ place(robot, input) }}
+{% endif %}
+{% if input.instructions is defined %}
+    {{ evaluate(robot, input) }}
+{% endif %}
+{% endmacro %}
+
+{% macro check(robot, expected) %}
+    Expect.value({{ robot }}.bearing).toEqual({{ expected.direction | wren }})
+{% if expected.position is defined %}
+    Expect.value({{ robot }}.coordinates).toEqual({{ [expected.position.x, expected.position.y] | wren }})
+{% endif %}
+{% endmacro %}
+
+{{ m.begin(imports="Robot") }}
+{% for case in cases %}
+{% set input = case.input %}
+{% call m.test(case) %}
+{% if case is error %}
+    var robot = Robot.new()
+{{ m.aborts(case, evaluate("robot", input) if input.instructions is defined else place("robot", input)) }}
+{% elif case.property == "moveMany" %}
+{% for robot in input.robots %}
+{{ run("robot" ~ loop.index, robot) }}
+{% endfor %}
+{% for robot in case.expected %}
+{{ check("robot" ~ loop.index, robot) }}
+{% endfor %}
+{% else %}
+{{ run("robot", input) }}
+{{ check("robot", case.expected) }}
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

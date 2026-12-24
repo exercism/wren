@@ -1,0 +1,35 @@
+{% import "macros.j2" as m with context %}
+{#
+  The canonical data describes the random key cases in pseudocode, so each
+  kind of case is written out here. A cipher made without a key picks a
+  random one.
+#}
+{{ m.begin(title="Simple Cipher") }}
+{% for case in cases %}
+{% set input = case.input %}
+{# The "Is reversible" descriptions go on to explain themselves at length. #}
+{% call m.test(case, name=case.full_description.split(". I.e.")[0]) %}
+    var cipher = SimpleCipher.new({{ input.key | wren if "key" in input }})
+{% if case.property == "key" %}
+    Expect.value(cipher.key.count).toBeGreaterThanOrEqual(100)
+    var alphabet = "abcdefghijklmnopqrstuvwxyz"
+    for (char in cipher.key) {
+      Expect.value(alphabet.contains(char)).toBe(true)
+    }
+{% elif case.property == "decode" and "plaintext" in input %}
+    var plaintext = {{ input.plaintext | wren }}
+    Expect.value(cipher.decode(cipher.encode(plaintext))).toEqual(plaintext)
+{% elif "key" in input and case.property == "encode" %}
+    Expect.value(cipher.encode({{ input.plaintext | wren }})).toEqual({{ case.expected | wren }})
+{% elif "key" in input %}
+    Expect.value(cipher.decode({{ input.ciphertext | wren }})).toEqual({{ case.expected | wren }})
+{% elif case.property == "encode" %}
+    var plaintext = {{ input.plaintext | wren }}
+    Expect.value(cipher.encode(plaintext)).toEqual(cipher.key[0...plaintext.count])
+{% else %}
+    var plaintext = {{ case.expected | wren }}
+    Expect.value(cipher.decode(cipher.key[0...plaintext.count])).toEqual(plaintext)
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

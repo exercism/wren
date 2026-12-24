@@ -1,0 +1,38 @@
+{% import "macros.j2" as m with context %}
+{# An empty set is made with no argument. #}
+{% macro set(items) %}CustomSet.new({{ items | wren if items }}){% endmacro %}
+{{ m.begin() }}
+{% for case in cases %}
+{% set input = case.input %}
+{% set method = "eql" if case.property == "equal" else case.property %}
+{% call m.test(case) %}
+{% if case.property == "toList" %}
+    var set = {{ set(input.set) }}
+    Expect.value(set.toList).toIncludeSameItemsAs({{ case.expected | wren }})
+{% elif case.property == "iterate" %}
+    // refer to https://wren.io/control-flow.html#the-iterator-protocol
+    var set = {{ set(input.set) }}
+    var result = []
+    for (item in set) {
+      result.add(item * item)
+    }
+    Expect.value(result).toIncludeSameItemsAs({{ case.expected | wren }})
+{% elif case.property == "empty" %}
+    Expect.value({{ set(input.set) }}.isEmpty).toBe({{ case.expected | wren }})
+{% elif case.property == "contains" %}
+    Expect.value({{ set(input.set) }}.contains({{ input.element | wren }})).toBe({{ case.expected | wren }})
+{% elif case.property == "add" %}
+    var actual = {{ set(input.set) }}.add({{ input.element | wren }})
+    var expected = {{ set(case.expected) }}
+    Expect.value(actual.eql(expected)).toBe(true)
+{% elif case.expected is boolean %}
+    var actual = {{ set(input.set1) }}.{{ method }}({{ set(input.set2) }})
+    Expect.value(actual).toBe({{ case.expected | wren }})
+{% else %}
+    var actual = {{ set(input.set1) }}.{{ method }}({{ set(input.set2) }})
+    var expected = {{ set(case.expected) }}
+    Expect.value(actual.eql(expected)).toBe(true)
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

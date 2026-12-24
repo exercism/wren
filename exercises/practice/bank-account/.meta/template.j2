@@ -1,0 +1,24 @@
+{% import "macros.j2" as m with context %}
+{# Every error is reported with the same message on this track. #}
+{% set error = "Bank account error" %}
+{{ m.begin(title="Bank account") }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var account = BankAccount.new()
+{% for op in case.input.operations %}
+{% if op.operation == "balance" %}
+{% set call = "account.balance" %}
+{% else %}
+{% set call = "account." ~ op.operation ~ "(" ~ (op.amount | wren if "amount" in op else "") ~ ")" %}
+{% endif %}
+{% if not loop.last %}
+    {{ call }}
+{% elif case is error %}
+{{ m.aborts(case, call, error=error) }}
+{% else %}
+    Expect.value({{ call }}).toEqual({{ case.expected | wren }})
+{% endif %}
+{% endfor %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

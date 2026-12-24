@@ -1,0 +1,18 @@
+[
+  {
+    "description": "sets can return their items as a List",
+    "property": "toList",
+    "input": {
+      "set": [42, "Zaphod", 3.14]
+    },
+    "expected": [3.14, 42, "Zaphod"]
+  },
+  {
+    "description": "iterating over the items of a set, squaring each",
+    "property": "iterate",
+    "input": {
+      "set": [3, 2, 1, 3]
+    },
+    "expected": [1, 4, 9]
+  }
+]

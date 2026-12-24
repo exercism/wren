@@ -1,0 +1,29 @@
+{% import "macros.j2" as m with context %}
+{#- Canonical data holds the numbers as strings; the tests use numbers. -#}
+{#- A canonical tree as the nested Wren map the tests expect. -#}
+{% macro tree(t, indent) -%}
+{% if not t %}null{% else %}{% set pad = " " * (indent + 2) -%}
+{
+{{ pad }}"data": {{ t.data | int }},
+{{ pad }}"left": {{ tree(t.left, indent + 2) }},
+{{ pad }}"right": {{ tree(t.right, indent + 2) }}
+{{ " " * indent }}}
+{%- endif %}
+{%- endmacro %}
+{{ m.begin() }}
+{% for case in cases %}
+{% set items = case.input.treeData | map("int") | list %}
+{% call m.test(case) %}
+{% if items | length == 1 %}
+    var tree = BinarySearchTree.with({{ items[0] }})
+{% else %}
+    var tree = BinarySearchTree.withAll({{ items | wren }})
+{% endif %}
+{% if case.property == "data" %}
+    Expect.value(tree.data).toEqual({{ tree(case.expected, 4) }})
+{% else %}
+    Expect.value(tree.sortedData).toEqual({{ case.expected | map("int") | list | wren }})
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

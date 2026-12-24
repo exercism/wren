@@ -1,0 +1,24 @@
+{% import "macros.j2" as m with context %}
+{# The canonical "overwrite" operation is the `forceWrite` method. Items are written as strings. #}
+{{ m.begin(imports="CircularBuffer, BufferEmptyError, BufferFullError", title="CircularBuffer") }}
+{% for case in cases %}
+{% call m.test(case, name=case.description | replace("overwrite", "forceWrite")) %}
+    var buffer = CircularBuffer.new({{ case.input.capacity | wren }})
+{% for op in case.input.operations %}
+{% if op.operation == "clear" %}
+    buffer.clear()
+{% elif op.operation == "overwrite" %}
+    buffer.forceWrite({{ op.item | string | wren }})
+{% elif op.operation == "write" and op.should_succeed %}
+    buffer.write({{ op.item | string | wren }})
+{% elif op.operation == "write" %}
+    Expect.that { buffer.write({{ op.item | string | wren }}) }.abortsWith(BufferFullError)
+{% elif op.should_succeed %}
+    Expect.value(buffer.read()).toEqual({{ op.expected | string | wren }})
+{% else %}
+    Expect.that { buffer.read() }.abortsWith(BufferEmptyError)
+{% endif %}
+{% endfor %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

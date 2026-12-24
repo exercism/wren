@@ -1,40 +1,28 @@
-import "wren-testie/testie" for Testie, Expect
 import "./reverse-string" for StringUtil
+import "wren-testie/testie" for Testie, Expect
 
-Testie.test("Hello World") { |do, skip|
-  do.test("empty string") {
-    var expected = ""
-    var actual = StringUtil.reverse("")
-    Expect.value(actual).toEqual(expected)
+Testie.test("StringUtil") { |do, skip|
+  do.test("an empty string") {
+    Expect.value(StringUtil.reverse("")).toEqual("")
   }
 
   skip.test("a word") {
-    var expected = "tobor"
-    var actual = StringUtil.reverse("robot")
-    Expect.value(actual).toEqual(expected)
+    Expect.value(StringUtil.reverse("robot")).toEqual("tobor")
   }
 
   skip.test("a capitalized word") {
-    var expected = "nemaR"
-    var actual = StringUtil.reverse("Ramen")
-    Expect.value(actual).toEqual(expected)
+    Expect.value(StringUtil.reverse("Ramen")).toEqual("nemaR")
   }
 
   skip.test("a sentence with punctuation") {
-    var expected = "!yrgnuh ma I"
-    var actual = StringUtil.reverse("I am hungry!")
-    Expect.value(actual).toEqual(expected)
+    Expect.value(StringUtil.reverse("I'm hungry!")).toEqual("!yrgnuh m'I")
   }
 
   skip.test("a palindrome") {
-    var expected = "racecar"
-    var actual = StringUtil.reverse("racecar")
-    Expect.value(actual).toEqual(expected)
+    Expect.value(StringUtil.reverse("racecar")).toEqual("racecar")
   }
 
   skip.test("an even-sized word") {
-    var expected = "reward"
-    var actual = StringUtil.reverse("drawer")
-    Expect.value(actual).toEqual(expected)
+    Expect.value(StringUtil.reverse("drawer")).toEqual("reward")
   }
 }
