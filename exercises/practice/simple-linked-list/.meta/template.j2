@@ -1,7 +1,12 @@
 {% import "macros.j2" as m with context %}
+{#
+  The track has no peek method: the list's `head` is an Element, or null for
+  an empty list, and a canonical `peek` reads the head's value. So peeking at
+  an empty list is not an error, and that test is renamed.
+#}
 {{ m.begin(imports="LinkedList", title="Simple Linked List") }}
 {% for case in cases %}
-{% call m.test(case) %}
+{% call m.test(case, name=case.description | replace("Peek on empty list is an error", "Head of an empty list is null")) %}
 {# LinkedList.new() for an empty list. #}
     var list = LinkedList.new({{ case.input.initialValues | wren if case.input.initialValues }})
 {# `iterate` is a track-specific property, from the additional cases. #}
@@ -13,6 +18,11 @@
     Expect.value(items).toEqual({{ case.expected | wren }})
 {% endif %}
 {% for op in case.input.operations | default([]) %}
+{% if op.operation == "peek" and op.expected is mapping %}
+    Expect.value(list.head).toEqual(null)
+{% elif op.operation == "peek" %}
+    Expect.value(list.head.value).toEqual({{ op.expected | wren }})
+{% else %}
 {# `count` and `toList` are getters; the other operations are methods. #}
 {% set call = "list." ~ op.operation if op.operation in ["count", "toList"] else "list." ~ op.operation ~ "(" ~ (op.value | wren if "value" in op else "") ~ ")" %}
 {% if "expected" not in op %}
@@ -23,6 +33,7 @@
     }.abortsWith({{ op.expected.error | wren_str }})
 {% else %}
     Expect.value({{ call }}).toEqual({{ op.expected | wren }})
+{% endif %}
 {% endif %}
 {% endfor %}
 {% endcall %}

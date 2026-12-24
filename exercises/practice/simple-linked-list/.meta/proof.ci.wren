@@ -20,15 +20,17 @@ class Element {
 class LinkedList {
   construct new() {
     _head = null
-    _tail = null
   }
 
   construct new(values) {
     _head = null
-    _tail = null
     for (value in values) {
       push(value)
     }
+  }
+
+  head {
+    return _head
   }
 
   count {
@@ -45,9 +47,6 @@ class LinkedList {
     var element = Element.new(value)
     element.setNext(_head)
     _head = element
-    if (_tail == null) {
-      _tail = element
-    }
   }
 
   pop() {
@@ -57,18 +56,7 @@ class LinkedList {
 
     var result = _head.value
     _head = _head.next
-    if (_head == null) {
-      _tail = null
-    }
     return result
-  }
-
-  peek() {
-    if (_head == null) {
-      Fiber.abort("list is empty")
-    }
-
-    return _head.value
   }
 
   toList {
@@ -80,10 +68,6 @@ class LinkedList {
   }
 
   reverse() {
-    if (_head == null) {
-      return
-    }
-
     var previous = null
     var current = _head
     while (current != null) {
@@ -92,7 +76,6 @@ class LinkedList {
       previous = current
       current = next
     }
-    _tail = _head
     _head = previous
   }
 

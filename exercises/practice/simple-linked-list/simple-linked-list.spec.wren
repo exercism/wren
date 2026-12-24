@@ -77,26 +77,24 @@ Testie.test("Simple Linked List") { |do, skip|
     Expect.value(list.count).toEqual(0)
   }
 
-  skip.test("Peek on empty list is an error") {
+  skip.test("Head of an empty list is null") {
     var list = LinkedList.new()
-    Expect.that {
-      list.peek()
-    }.abortsWith("list is empty")
+    Expect.value(list.head).toEqual(null)
   }
 
   skip.test("Can peek on singleton list") {
     var list = LinkedList.new([1])
-    Expect.value(list.peek()).toEqual(1)
+    Expect.value(list.head.value).toEqual(1)
   }
 
   skip.test("Can peek on non-empty list") {
     var list = LinkedList.new([1, 2])
-    Expect.value(list.peek()).toEqual(2)
+    Expect.value(list.head.value).toEqual(2)
   }
 
   skip.test("Peek does not change the count") {
     var list = LinkedList.new([1, 2])
-    Expect.value(list.peek()).toEqual(2)
+    Expect.value(list.head.value).toEqual(2)
     Expect.value(list.count).toEqual(2)
   }
 
@@ -104,11 +102,11 @@ Testie.test("Simple Linked List") { |do, skip|
     var list = LinkedList.new()
     list.push(1)
     list.push(2)
-    Expect.value(list.peek()).toEqual(2)
+    Expect.value(list.head.value).toEqual(2)
     Expect.value(list.pop()).toEqual(2)
-    Expect.value(list.peek()).toEqual(1)
+    Expect.value(list.head.value).toEqual(1)
     list.push(3)
-    Expect.value(list.peek()).toEqual(3)
+    Expect.value(list.head.value).toEqual(3)
   }
 
   skip.test("Empty linked list to list is empty") {

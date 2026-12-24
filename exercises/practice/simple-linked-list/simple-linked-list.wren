@@ -2,6 +2,10 @@ class Element {
   construct new(value) {
     Fiber.abort("Remove this statement and implement this function")
   }
+
+  value {
+    Fiber.abort("Remove this statement and implement this function")
+  }
 }
 
 class LinkedList {
@@ -10,6 +14,10 @@ class LinkedList {
   }
 
   construct new(values) {
+    Fiber.abort("Remove this statement and implement this function")
+  }
+
+  head {
     Fiber.abort("Remove this statement and implement this function")
   }
 
@@ -22,10 +30,6 @@ class LinkedList {
   }
 
   pop() {
-    Fiber.abort("Remove this statement and implement this function")
-  }
-
-  peek() {
     Fiber.abort("Remove this statement and implement this function")
   }
 
