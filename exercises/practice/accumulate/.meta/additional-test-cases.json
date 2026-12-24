@@ -1,0 +1,11 @@
+[
+  {
+    "description": "accumulate hellos",
+    "property": "accumulate",
+    "input": {
+      "list": ["bob", "mary", "sue"],
+      "accumulator": "(x) => \"hello, \" + x"
+    },
+    "expected": ["hello, bob", "hello, mary", "hello, sue"]
+  }
+]

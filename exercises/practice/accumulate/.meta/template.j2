@@ -1,0 +1,22 @@
+{% import "macros.j2" as m with context %}
+{# The accumulators, as the body of a Wren block taking x. #}
+{% set accumulators = {
+  "(x) => x * x": "x * x",
+  "(x) => reverse(x)": "x[-1..0]",
+  '(x) => accumulate(["1", "2", "3"], (y) => x + y)': 'Accumulate.call(["1", "2", "3"]) { |y| x + y }',
+  '(x) => "hello, " + x': '"hello, %(x)"',
+} %}
+{{ m.begin(title="accumulate") }}
+{% for case in cases %}
+{% call m.test(case) %}
+    var list = {{ case.input.list | wren }}
+    var actual = Accumulate.call(list) { |x| {{ accumulators[case.input.accumulator] }} }
+{# A list of lists reads better with one list per line. #}
+{% if case.expected and case.expected[0] is not string and case.expected[0] is sequence %}
+    Expect.value(actual).toEqual({{ case.expected | wren_rows }})
+{% else %}
+    Expect.value(actual).toEqual({{ case.expected | wren }})
+{% endif %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}

@@ -17,7 +17,8 @@ description = "accumulate squares"
 
 [551016da-4396-4cae-b0ec-4c3a1a264125]
 description = "accumulate upcases"
-comment = "wren's implemented exercise is different from canonical data due to wren core missing upcase method"
+include = false
+comment = "Wren's core has no upcase method; additional-test-cases.json has a test that greets each name instead"
 
 [cdf95597-b6ec-4eac-a838-3480d13d0d05]
 description = "accumulate reversed strings"
