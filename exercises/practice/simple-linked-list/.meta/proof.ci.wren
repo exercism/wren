@@ -3,55 +3,108 @@ class Element {
     _value = value
     _next = null
   }
-  next=(node) { _next = node }
-  next { _next }
-  value { _value }
+
+  value {
+    return _value
+  }
+
+  next {
+    return _next
+  }
+
+  setNext(element) {
+    _next = element
+  }
 }
 
 class LinkedList {
-  construct new() { _head = null }
-  construct new(list) {
+  construct new() {
     _head = null
-    list.each {|x| add(Element.new(x)) }
+    _tail = null
   }
-  isEmpty { _head == null }
-  head { _head }
-  count {
-    var count = 0
-    each { count = count + 1}
-    return count
-  }
-  // defer to iterate for iteration
-  each(fn) {
-    for (v in this) fn.call(v)
-  }
-  toList {
-    var list = []
-    each { |v| list.add(v) }
-    return list
-  }
-  add(node) {
-    node.next = _head
-    _head = node
-  }
-  reverse() {
-    var next
-    // keep track of our old list head
-    var hd = _head
-    // reset our own head to null
-    _head = null
-    while (hd) {
-      next = hd.next
-      hd.next = null
-      add(hd)
-      hd = next
-    }
-    return this
-  }
-  iterate(pos) {
-    if (pos == null) return _head
-    return pos.next
-  }
-  iteratorValue(pos) { pos.value }
-}
 
+  construct new(values) {
+    _head = null
+    _tail = null
+    for (value in values) {
+      push(value)
+    }
+  }
+
+  count {
+    var result = 0
+    var current = _head
+    while (current != null) {
+      result = result + 1
+      current = current.next
+    }
+    return result
+  }
+
+  push(value) {
+    var element = Element.new(value)
+    element.setNext(_head)
+    _head = element
+    if (_tail == null) {
+      _tail = element
+    }
+  }
+
+  pop() {
+    if (_head == null) {
+      Fiber.abort("list is empty")
+    }
+
+    var result = _head.value
+    _head = _head.next
+    if (_head == null) {
+      _tail = null
+    }
+    return result
+  }
+
+  peek() {
+    if (_head == null) {
+      Fiber.abort("list is empty")
+    }
+
+    return _head.value
+  }
+
+  toList {
+    var items = []
+    for (item in this) {
+      items.add(item)
+    }
+    return items
+  }
+
+  reverse() {
+    if (_head == null) {
+      return
+    }
+
+    var previous = null
+    var current = _head
+    while (current != null) {
+      var next = current.next
+      current.setNext(previous)
+      previous = current
+      current = next
+    }
+    _tail = _head
+    _head = previous
+  }
+
+  iterate(iterator) {
+    if (iterator == null) {
+      return _head
+    } else {
+      return iterator.next
+    }
+  }
+
+  iteratorValue(iterator) {
+    return iterator.value
+  }
+}

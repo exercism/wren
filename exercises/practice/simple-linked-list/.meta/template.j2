@@ -1,0 +1,30 @@
+{% import "macros.j2" as m with context %}
+{{ m.begin(imports="LinkedList", title="Simple Linked List") }}
+{% for case in cases %}
+{% call m.test(case) %}
+{# LinkedList.new() for an empty list. #}
+    var list = LinkedList.new({{ case.input.initialValues | wren if case.input.initialValues }})
+{# `iterate` is a track-specific property, from the additional cases. #}
+{% if case.property == "iterate" %}
+    var items = []
+    for (item in list) {
+      items.add(item)
+    }
+    Expect.value(items).toEqual({{ case.expected | wren }})
+{% endif %}
+{% for op in case.input.operations | default([]) %}
+{# `count` and `toList` are getters; the other operations are methods. #}
+{% set call = "list." ~ op.operation if op.operation in ["count", "toList"] else "list." ~ op.operation ~ "(" ~ (op.value | wren if "value" in op else "") ~ ")" %}
+{% if "expected" not in op %}
+    {{ call }}
+{% elif op.expected is mapping %}
+    Expect.that {
+      {{ call }}
+    }.abortsWith({{ op.expected.error | wren_str }})
+{% else %}
+    Expect.value({{ call }}).toEqual({{ op.expected | wren }})
+{% endif %}
+{% endfor %}
+{% endcall %}
+{% endfor %}
+{{ m.end() }}
